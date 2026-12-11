@@ -63,16 +63,22 @@ for (const category of loadSeedData().categories) {
         continue;
       }
 
-      const times = (song.lyrics ?? []).map((line) => line.timestamp);
+      // The "ትርጉም" translation at the end is never sung, so it has no timing.
+      const lines = song.lyrics ?? [];
+      const translationAt = lines.findIndex((line) => /^\s*ትርጉም/.test(line.text));
+      const times = (translationAt > 0 ? lines.slice(0, translationAt) : lines).map((line) => line.timestamp);
       if (times.some((t, i) => i > 0 && t < times[i - 1])) {
         warnings.push(`${label}: lyric timestamps out of order (no highlighting)`);
       } else if (times.length && times.at(-1) >= meta[song.id].duration) {
         warnings.push(
           `${label}: last lyric at ${times.at(-1)}s but recording is ${meta[song.id].duration}s (no highlighting)`
         );
-      } else if (times.length > 3) {
+      } else if (times.length > 1) {
+        // 0, 10, 20…: typed in by hand before anyone listened. Short hymns count
+        // only when the step is a round 5 to 20 s, because 0 and 19 can be real.
         const step = times[1] - times[0];
-        if (times.every((t, i) => t === i * step)) {
+        const evenly = times.every((t, i) => t === i * step);
+        if (evenly && (times.length > 3 || (step % 5 === 0 && step <= 20))) {
           warnings.push(`${label}: evenly spaced timestamps (every ${step}s), probably a placeholder`);
         }
       }

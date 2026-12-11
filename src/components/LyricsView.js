@@ -49,7 +49,7 @@ export default function LyricsView({ song, follow = true, bottomPadding = 8 }) {
     resumeTimer.current = setTimeout(() => setUserScrolling(false), RESUME_AFTER_MS);
   };
 
-  if (song.lyrics.length === 0) {
+  if (song.lyrics.length === 0 && song.translation.length === 0) {
     return (
       <View style={styles.empty}>
         <Text style={{ color: theme.subText, fontSize: 16 }}>{t('no_lyrics')}</Text>
@@ -91,6 +91,13 @@ export default function LyricsView({ song, follow = true, bottomPadding = 8 }) {
             </Text>
           );
         })}
+
+        {song.translation.length > 0 && (
+          <View style={[styles.translation, { borderColor: theme.border }]}>
+            <Text style={[styles.translationLabel, { color: theme.highlight }]}>{t('translation')}</Text>
+            <Text style={[styles.translationText, { color: theme.subText }]}>{song.translation.join('\n')}</Text>
+          </View>
+        )}
       </ScrollView>
 
       {synced && userScrolling && active >= 0 && (
@@ -113,6 +120,9 @@ const styles = StyleSheet.create({
   empty: { flex: 1, justifyContent: 'center', alignItems: 'center' },
   line: { fontSize: 17, fontWeight: '500', lineHeight: 27, textAlign: 'center', paddingHorizontal: 40, paddingVertical: 5 },
   dim: { opacity: 0.4 },
+  translation: { marginTop: 18, marginHorizontal: 40, paddingTop: 14, borderTopWidth: StyleSheet.hairlineWidth },
+  translationLabel: { fontSize: 12, fontWeight: '700', letterSpacing: 1, textAlign: 'center', marginBottom: 6 },
+  translationText: { fontSize: 15, lineHeight: 24, fontStyle: 'italic', textAlign: 'center' },
   active: { fontWeight: '700' },
   jump: { position: 'absolute', bottom: 10, alignSelf: 'center', paddingHorizontal: 16, paddingVertical: 8, borderRadius: 20 },
   jumpText: { color: '#fff', fontSize: 13, fontWeight: 'bold' },

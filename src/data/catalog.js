@@ -6,6 +6,7 @@
 import { seedData } from './seedData';
 import hymnMeta from './hymnMeta.generated.json';
 import { latinSkeleton, normalize, scoreHymn } from '../utils/search';
+import { splitLyrics } from '../utils/lyrics';
 
 // Lyrics can only follow the music if the timestamps fit the recording.
 function hasUsableTimings(lyrics, duration) {
@@ -24,7 +25,7 @@ export const categories = seedData.categories.map((category) => {
   const subcategories = category.subcategories.map((sub) => {
     const songs = (sub.songs ?? []).map((raw) => {
       const meta = hymnMeta[raw.id];
-      const lyrics = raw.lyrics ?? [];
+      const { sung: lyrics, translation } = splitLyrics(raw.lyrics ?? []);
       const duration = meta?.duration ?? 0;
       const song = {
         id: raw.id,
@@ -35,6 +36,7 @@ export const categories = seedData.categories.map((category) => {
         latin: meta?.latin ?? '',
         duration,
         lyrics,
+        translation,
         lyricsSynced: hasUsableTimings(lyrics, duration),
         genre: sub.name,
         categoryId: category.id,
@@ -86,7 +88,7 @@ const getSearchIndex = () => {
     latin: normalize(song.latin),
     latinSkeletons: normalize(song.latin).split(' ').map(latinSkeleton),
     group: normalize(`${song.categoryName} ${song.genre}`),
-    lyrics: normalize(song.lyrics.map((line) => line.text).join(' ')),
+    lyrics: normalize([...song.lyrics.map((line) => line.text), ...song.translation].join(' ')),
   }));
   return searchIndex;
 };

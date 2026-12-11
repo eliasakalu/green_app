@@ -16,6 +16,13 @@ describe('catalog', () => {
     expect(getSongs([1, 999999])).toEqual([getSong(1)]);
   });
 
+  it('never treats the ትርጉም translation as a sung line', () => {
+    expect(getSong(165).translation.length).toBe(2);
+    for (const song of allSongs) {
+      expect(song.lyrics.some((line) => line.text.startsWith('ትርጉም'))).toBe(false);
+    }
+  });
+
   it('only highlights lyrics whose timings fit the recording', () => {
     for (const song of allSongs.filter((s) => s.lyricsSynced)) {
       expect(song.lyrics.at(-1).timestamp).toBeLessThan(song.duration);
@@ -41,6 +48,8 @@ describe('search', () => {
   });
 
   it('finds a hymn by words in its lyrics', () => {
+    expect(searchSongs('መጠጊያዬ').map((s) => s.id)).toContain(1); // from its translation
+
     expect(searchSongs('እቀጠቅጥ ከይሴ').map((s) => s.id)).toContain(1);
   });
 

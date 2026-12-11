@@ -1,6 +1,6 @@
 import { formatEthiopian, toEthiopian, upcomingFeast } from '../utils/ethiopianCalendar';
 import { formatTime } from '../utils/format';
-import { activeLineIndex } from '../utils/lyrics';
+import { activeLineIndex, splitLyrics } from '../utils/lyrics';
 import { seededRandom, shuffle } from '../utils/random';
 
 describe('Ethiopian calendar', () => {
@@ -48,5 +48,24 @@ describe('helpers', () => {
     expect(shuffle(list, seededRandom(7))).toEqual(once);
     expect([...once].sort()).toEqual(list);
     expect(list).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+  });
+});
+
+describe('splitLyrics', () => {
+  it('keeps the unsung ትርጉም translation apart from the sung lines', () => {
+    const lines = [
+      { timestamp: 0, text: 'ጸሊ ኀበ አምላክ' },
+      { timestamp: 5, text: 'ዓውደ ዓመት' },
+      { timestamp: 10, text: 'ትርጉም ፡- ዓውደ ዓመቱ ይባረክ ዘንድ' },
+      { timestamp: 15, text: 'መልአክ ወደ አምላክ ጸልይ' },
+    ];
+    const { sung, translation } = splitLyrics(lines);
+    expect(sung).toEqual(lines.slice(0, 2));
+    expect(translation).toEqual(['ዓውደ ዓመቱ ይባረክ ዘንድ', 'መልአክ ወደ አምላክ ጸልይ']);
+  });
+
+  it('leaves hymns without a translation alone', () => {
+    const lines = [{ timestamp: 0, text: 'ሥላሴን አመስግኑ' }];
+    expect(splitLyrics(lines)).toEqual({ sung: lines, translation: [] });
   });
 });
