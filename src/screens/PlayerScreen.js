@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { Image, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import EmptyState from '../components/EmptyState';
 import IconButton from '../components/IconButton';
 import LyricsView from '../components/LyricsView';
+import PlayerBackground from '../components/PlayerBackground';
 import PressableScale from '../components/PressableScale';
 import SeekBar from '../components/SeekBar';
 import SleepTimerSheet from '../components/SleepTimerSheet';
@@ -45,10 +45,7 @@ export default function PlayerScreen({ navigation }) {
 
   return (
     <View style={[styles.screen, { backgroundColor: theme.background }]}>
-      <LinearGradient
-        colors={[`${colors.primary}${theme.isDark ? 'CC' : '99'}`, theme.background]}
-        style={StyleSheet.absoluteFill}
-      />
+      <PlayerBackground cover={song.cover} />
 
       <View style={[styles.content, { paddingTop: insets.top, paddingBottom: insets.bottom + 12 }]}>
         <View style={styles.header}>
@@ -186,7 +183,7 @@ const styles = StyleSheet.create({
   headerCenter: { flex: 1, alignItems: 'center' },
   headerLabel: { fontSize: 10, fontWeight: 'bold', letterSpacing: 1, opacity: 0.75 },
   headerCategory: { fontSize: 12, fontWeight: 'bold', marginTop: 1 },
-  artwork: { alignSelf: 'center', marginTop: 14, borderRadius: 20 },
+  artwork: { alignSelf: 'center', marginTop: 14, borderRadius: 20, borderWidth: 1, borderColor: `${colors.gold}66` },
   songInfo: { alignItems: 'center', paddingHorizontal: 24, marginTop: 14 },
   trackName: { fontSize: 20, fontWeight: '700', textAlign: 'center' },
   artistName: { fontSize: 14, marginTop: 4, fontWeight: '500' },

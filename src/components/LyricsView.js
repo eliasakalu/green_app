@@ -111,7 +111,7 @@ export default function LyricsView({ song, follow = true, bottomPadding = 8 }) {
 const styles = StyleSheet.create({
   wrapper: { flex: 1 },
   empty: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  line: { fontSize: 17, fontWeight: '500', lineHeight: 27, textAlign: 'center', paddingHorizontal: 20, paddingVertical: 5 },
+  line: { fontSize: 17, fontWeight: '500', lineHeight: 27, textAlign: 'center', paddingHorizontal: 40, paddingVertical: 5 },
   dim: { opacity: 0.4 },
   active: { fontWeight: '700' },
   jump: { position: 'absolute', bottom: 10, alignSelf: 'center', backgroundColor: colors.primary, paddingHorizontal: 16, paddingVertical: 8, borderRadius: 20 },
