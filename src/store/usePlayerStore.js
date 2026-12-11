@@ -1,255 +1,281 @@
-// store/usePlayerStore.js
-// ─────────────────────────────────────────────────────────────
-// Fixes applied:
-//  1. setCurrentSong accepts clearQueue param so single-song taps
-//     don't wipe the queue that callers build right after.
-//  2. playPrevious always does something (restart if no history).
-//  3. stopPlayback is safe even when audioRef is null.
-// ─────────────────────────────────────────────────────────────
+// What is playing and what comes next.
+//
+// `queue` is the full list of hymn ids in playing order and `index` points at the
+// current one, so next / previous / jump are only a change of index.
 import { create } from 'zustand';
+import { createJSONStorage, persist } from 'zustand/middleware';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { getSong, isPlayable } from '../data/catalog';
+import * as audio from '../services/audioEngine';
+import { shuffle as shuffled } from '../utils/random';
+import { useLibraryStore } from './useLibraryStore';
+import { useProgressStore } from './useProgressStore';
 
-export const usePlayerStore = create((set, get) => ({
-  currentSong:  null,
-  isPlaying:    false,
-  currentTime:  0,
-  duration:     0,
-  queue:        [],
-  queueIndex:   0,
-  audioRef:     null,
-  likedSongs:   [],
-  playlists:    [],
+const RESTART_THRESHOLD = 3; // seconds: "previous" restarts the hymn after this
+const SAVE_EVERY = 10; // seconds between saves of the resume position
+export const SLEEP_AT_END = 'end';
 
-  // ── Persistence ───────────────────────────────────────────
-  initStore: async () => {
-    try {
-      const savedLikedSongs = await AsyncStorage.getItem('likedSongs');
-      if (savedLikedSongs) set({ likedSongs: JSON.parse(savedLikedSongs) });
+// Id of the hymn in the audio engine. Differs from the current one after a restart
+// of the app or after the mini player was closed: then "play" has to load it first.
+let loadedId = null;
 
-      const savedQueue = await AsyncStorage.getItem('queue');
-      if (savedQueue) set({ queue: JSON.parse(savedQueue) });
+const setProgress = (position, duration) =>
+  useProgressStore.setState(duration === undefined ? { position } : { position, duration });
 
-      const savedPlaylists = await AsyncStorage.getItem('playlists');
-      if (savedPlaylists) {
-        const parsed      = JSON.parse(savedPlaylists);
-        const defaultIds  = ['1', '2', '3'];
-        const defaultNames = ['My Favorites', 'Workout Mix', 'Chill Vibes'];
-        const userPlaylists = parsed.filter(
-          (p) => !defaultIds.includes(p.id) || !defaultNames.includes(p.name)
-        );
-        set({ playlists: userPlaylists });
-        await AsyncStorage.setItem('playlists', JSON.stringify(userPlaylists));
-      }
-    } catch (error) {
-      console.log('Error loading saved data:', error);
-    }
-  },
+export const usePlayerStore = create(
+  persist(
+    (set, get) => {
+      const currentId = () => get().queue[get().index] ?? null;
 
-  // ── Playback helpers ──────────────────────────────────────
-  stopCurrentPlayback: async () => {
-    const { audioRef } = get();
-    if (audioRef) {
-      try {
-        const status = await audioRef.getStatusAsync();
-        if (status.isLoaded) {
-          await audioRef.stopAsync();
-          await audioRef.unloadAsync();
-        }
-      } catch (_) {}
-    }
-    set({ audioRef: null, isPlaying: false, currentTime: 0 });
-  },
-
-  stopPlayback: async () => {
-    await get().stopCurrentPlayback();
-  },
-
-  // ── FIX 1: clearQueue is true by default so "Play All" still
-  //    works, but callers that build their own queue can pass false.
-  //    In practice, all callers now set their song THEN queue the
-  //    rest, so we always clear here and let the caller repopulate.
-  setCurrentSong: async (song) => {
-    const { currentSong } = get();
-    if (currentSong?.id === song?.id) {
-      set({ isPlaying: true });
-      return;
-    }
-    // Always clear queue & index — callers add remaining songs next
-    set({
-      currentSong: song,
-      currentTime: 0,
-      isPlaying:   true,
-      queue:       [],
-      queueIndex:  0,
-    });
-    await AsyncStorage.setItem('queue', JSON.stringify([]));
-  },
-
-  setAudioRef: (ref) => set({ audioRef: ref }),
-
-  togglePlay: async () => {
-    const { audioRef, isPlaying } = get();
-    if (!audioRef) return;
-    try {
-      const status = await audioRef.getStatusAsync();
-      if (!status.isLoaded) return;
-      if (isPlaying) {
-        await audioRef.pauseAsync();
-        set({ isPlaying: false });
-      } else {
-        await audioRef.playAsync();
-        set({ isPlaying: true });
-      }
-    } catch (_) {}
-  },
-
-  // ── Queue management ──────────────────────────────────────
-  addToQueue: async (song) => {
-    set((state) => ({ queue: [...state.queue, song] }));
-    await AsyncStorage.setItem('queue', JSON.stringify(get().queue));
-  },
-
-  addMultipleToQueue: async (songs) => {
-    set((state) => ({ queue: [...state.queue, ...songs] }));
-    await AsyncStorage.setItem('queue', JSON.stringify(get().queue));
-  },
-
-  removeFromQueue: async (songId) => {
-    set((state) => ({ queue: state.queue.filter((s) => s.id !== songId) }));
-    await AsyncStorage.setItem('queue', JSON.stringify(get().queue));
-  },
-
-  clearQueue: async () => {
-    set({ queue: [], queueIndex: 0 });
-    await AsyncStorage.setItem('queue', JSON.stringify([]));
-  },
-
-  // ── FIX 2: playNext / playPrevious ────────────────────────
-  playNext: async () => {
-    const { queue, queueIndex } = get();
-    if (queue.length > 0 && queueIndex < queue.length) {
-      const nextSong = queue[queueIndex];
-      set({
-        currentSong: nextSong,
-        currentTime: 0,
-        isPlaying:   true,
-        queueIndex:  queueIndex + 1,
-      });
-      return nextSong;
-    }
-    // Nothing left in queue — stop playback gracefully
-    set({ isPlaying: false });
-    return null;
-  },
-
-  // FIX: always does something useful —
-  //   • < 3 s into song  → go to previous track (if any)
-  //   • ≥ 3 s into song  → restart current track
-  //   • no previous track → restart current track
-  playPrevious: async () => {
-    const { queue, queueIndex, currentTime, audioRef } = get();
-
-    const restartCurrent = async () => {
-      if (audioRef) {
+      /** Loads and plays queue[index]. */
+      const startAt = (index, position = 0) => {
+        const song = getSong(get().queue[index]);
+        if (!isPlayable(song)) return;
+        set({ index, isPlaying: true, resumeAt: position, isOpen: true });
+        setProgress(position, song.duration);
+        loadedId = song.id;
         try {
-          const status = await audioRef.getStatusAsync();
-          if (status.isLoaded) {
-            await audioRef.setPositionAsync(0);
-            set({ currentTime: 0 });
-            return get().currentSong;
-          }
-        } catch (_) {}
-      }
-      return get().currentSong;
-    };
-
-    // If we're more than 3 seconds in, restart the current song
-    if (currentTime > 3000) {
-      return restartCurrent();
-    }
-
-    // Go to the actual previous track if one exists
-    if (queueIndex > 1) {
-      const prevSong = queue[queueIndex - 2];
-      set({
-        currentSong: prevSong,
-        currentTime: 0,
-        isPlaying:   true,
-        queueIndex:  queueIndex - 1,
-      });
-      return prevSong;
-    }
-
-    // No previous track — restart from beginning
-    return restartCurrent();
-  },
-
-  // ── Playlists ─────────────────────────────────────────────
-  createPlaylist: async (name) => {
-    const newPlaylist = {
-      id:         Date.now().toString(),
-      name,
-      songs:      [],
-      song_count: 0,
-    };
-    const updatedPlaylists = [...get().playlists, newPlaylist];
-    set({ playlists: updatedPlaylists });
-    await AsyncStorage.setItem('playlists', JSON.stringify(updatedPlaylists));
-    return newPlaylist;
-  },
-
-  addSongToPlaylist: async (playlistId, song) => {
-    const updatedPlaylists = get().playlists.map((playlist) => {
-      if (playlist.id === playlistId) {
-        const songs = playlist.songs || [];
-        if (!songs.some((s) => s.id === song.id)) {
-          const newSongs = [...songs, song];
-          return { ...playlist, songs: newSongs, song_count: newSongs.length };
+          audio.load(song.audio, {
+            title: song.title,
+            artist: song.artist,
+            album: song.categoryName,
+            position,
+          });
+          useLibraryStore.getState().recordPlay(song.id);
+        } catch (error) {
+          console.error('Playback failed', error);
+          loadedId = null;
+          set({ isPlaying: false });
         }
-      }
-      return playlist;
-    });
-    set({ playlists: updatedPlaylists });
-    await AsyncStorage.setItem('playlists', JSON.stringify(updatedPlaylists));
-  },
+      };
 
-  removeSongFromPlaylist: async (playlistId, songId) => {
-    const updatedPlaylists = get().playlists.map((playlist) => {
-      if (playlist.id === playlistId) {
-        const songs = (playlist.songs || []).filter((s) => s.id !== songId);
-        return { ...playlist, songs, song_count: songs.length };
-      }
-      return playlist;
-    });
-    set({ playlists: updatedPlaylists });
-    await AsyncStorage.setItem('playlists', JSON.stringify(updatedPlaylists));
-  },
+      const pauseHere = () => {
+        audio.pause();
+        set({ isPlaying: false, resumeAt: useProgressStore.getState().position });
+      };
 
-  deletePlaylist: async (playlistId) => {
-    const updatedPlaylists = get().playlists.filter((p) => p.id !== playlistId);
-    set({ playlists: updatedPlaylists });
-    await AsyncStorage.setItem('playlists', JSON.stringify(updatedPlaylists));
-  },
+      const finishPlayback = () => {
+        audio.pause();
+        audio.seek(0);
+        setProgress(0);
+        set({ isPlaying: false, resumeAt: 0 });
+      };
 
-  // ── Liked songs ───────────────────────────────────────────
-  addToLiked: async (song) => {
-    const { likedSongs } = get();
-    if (!likedSongs.some((s) => s.id === song.id)) {
-      const newLikedSongs = [...likedSongs, song];
-      set({ likedSongs: newLikedSongs });
-      await AsyncStorage.setItem('likedSongs', JSON.stringify(newLikedSongs));
+      const handleFinished = () => {
+        const { repeat, queue, index, sleepAt } = get();
+        if (sleepAt === SLEEP_AT_END) {
+          set({ sleepAt: null });
+          finishPlayback();
+        } else if (repeat === 'one') {
+          startAt(index);
+        } else if (index < queue.length - 1) {
+          startAt(index + 1);
+        } else if (repeat === 'all') {
+          startAt(0);
+        } else {
+          finishPlayback();
+        }
+      };
+
+      audio.setStatusListener((status) => {
+        if (loadedId === null) return;
+        if (status.didJustFinish) {
+          handleFinished();
+          return;
+        }
+        // While a file is loading the engine briefly reports "not playing" at 0:00.
+        if (!status.isLoaded) return;
+
+        const { isPlaying, resumeAt, sleepAt } = get();
+        const position = status.currentTime ?? 0;
+        setProgress(position, status.duration > 0 ? status.duration : undefined);
+        if (Boolean(status.playing) !== isPlaying) set({ isPlaying: Boolean(status.playing) });
+        if (Math.abs(position - resumeAt) >= SAVE_EVERY) set({ resumeAt: position });
+        if (typeof sleepAt === 'number' && Date.now() >= sleepAt) {
+          set({ sleepAt: null });
+          pauseHere();
+        }
+      });
+
+      return {
+        queue: [],
+        originalQueue: [], // order before shuffling
+        index: -1,
+        isPlaying: false,
+        isOpen: false, // whether the mini player is showing
+        repeat: 'off', // 'off' | 'all' | 'one'
+        shuffle: false,
+        sleepAt: null, // timestamp in ms, SLEEP_AT_END or null
+        resumeAt: 0,
+
+        /** Plays `songs`, starting with `startId`; unplayable hymns are left out. */
+        playSongs: (songs, startId) => {
+          const ids = [...new Set(songs.filter(isPlayable).map((song) => song.id))];
+          if (ids.length === 0) return;
+          const first = ids.includes(startId) ? startId : ids[0];
+
+          // Already on: keep going instead of starting over.
+          const alreadyOn = first === loadedId && first === currentId();
+          const queue = get().shuffle
+            ? [first, ...shuffled(ids.filter((id) => id !== first))]
+            : ids;
+          set({ queue, originalQueue: ids, index: queue.indexOf(first) });
+          if (alreadyOn) {
+            audio.play();
+            set({ isPlaying: true, isOpen: true });
+          } else {
+            startAt(queue.indexOf(first));
+          }
+        },
+
+        shuffleSongs: (songs) => {
+          const playable = songs.filter(isPlayable);
+          if (playable.length === 0) return;
+          set({ shuffle: true });
+          get().playSongs(songs, playable[Math.floor(Math.random() * playable.length)].id);
+        },
+
+        togglePlay: () => {
+          const { isPlaying, index, resumeAt } = get();
+          const id = currentId();
+          if (id === null) return;
+          if (loadedId !== id) startAt(index, resumeAt);
+          else if (isPlaying) pauseHere();
+          else {
+            audio.play();
+            set({ isPlaying: true });
+          }
+        },
+
+        next: () => {
+          const { index, queue, repeat } = get();
+          if (index < queue.length - 1) startAt(index + 1);
+          else if (repeat === 'all' && queue.length > 0) startAt(0);
+        },
+
+        previous: () => {
+          const { index } = get();
+          const { position } = useProgressStore.getState();
+          if (position > RESTART_THRESHOLD || index <= 0) get().seek(0);
+          else startAt(index - 1);
+        },
+
+        jumpTo: (index) => {
+          if (index === get().index) get().togglePlay();
+          else startAt(index);
+        },
+
+        seek: (seconds) => {
+          setProgress(seconds);
+          set({ resumeAt: seconds });
+          if (loadedId === currentId()) audio.seek(seconds);
+        },
+
+        /** Stops and hides the mini player; the queue stays for next time. */
+        close: () => {
+          audio.stop();
+          loadedId = null;
+          set({ isPlaying: false, isOpen: false, sleepAt: null });
+        },
+
+        // ── Queue ──────────────────────────────────────────────
+        playNextInQueue: (songId) => {
+          const id = currentId();
+          if (id === null) {
+            get().playSongs([getSong(songId)], songId);
+            return;
+          }
+          if (songId === id) return;
+          const insert = (list) => {
+            const rest = list.filter((other) => other !== songId);
+            rest.splice(rest.indexOf(id) + 1, 0, songId);
+            return rest;
+          };
+          const queue = insert(get().queue);
+          set({ queue, originalQueue: insert(get().originalQueue), index: queue.indexOf(id) });
+        },
+
+        addToQueue: (songId) => {
+          const id = currentId();
+          if (id === null) {
+            get().playSongs([getSong(songId)], songId);
+            return;
+          }
+          if (songId === id) return;
+          const append = (list) => [...list.filter((other) => other !== songId), songId];
+          const queue = append(get().queue);
+          set({ queue, originalQueue: append(get().originalQueue), index: queue.indexOf(id) });
+        },
+
+        removeFromQueue: (songId) => {
+          const id = currentId();
+          if (songId === id) return;
+          const queue = get().queue.filter((other) => other !== songId);
+          set({
+            queue,
+            originalQueue: get().originalQueue.filter((other) => other !== songId),
+            index: queue.indexOf(id),
+          });
+        },
+
+        clearUpcoming: () => {
+          const { queue, index } = get();
+          const kept = queue.slice(0, index + 1);
+          set({ queue: kept, originalQueue: kept });
+        },
+
+        // ── Modes ──────────────────────────────────────────────
+        toggleShuffle: () => {
+          const id = currentId();
+          const { shuffle, originalQueue } = get();
+          if (id === null) {
+            set({ shuffle: !shuffle });
+            return;
+          }
+          const queue = shuffle
+            ? originalQueue
+            : [id, ...shuffled(originalQueue.filter((other) => other !== id))];
+          set({ shuffle: !shuffle, queue, index: queue.indexOf(id) });
+        },
+
+        cycleRepeat: () =>
+          set(({ repeat }) => ({ repeat: { off: 'all', all: 'one', one: 'off' }[repeat] })),
+
+        /** minutes, SLEEP_AT_END, or null to turn it off */
+        setSleepTimer: (value) =>
+          set({ sleepAt: typeof value === 'number' ? Date.now() + value * 60000 : value }),
+      };
+    },
+    {
+      name: 'player-v1',
+      storage: createJSONStorage(() => AsyncStorage),
+      partialize: ({ queue, originalQueue, index, repeat, shuffle, resumeAt, isOpen }) => ({
+        queue, originalQueue, index, repeat, shuffle, resumeAt, isOpen,
+      }),
+      // Drop hymns that no longer exist in this version of the app.
+      merge: (saved, initial) => {
+        if (!saved) return initial;
+        const exists = (id) => isPlayable(getSong(id));
+        const queue = (saved.queue ?? []).filter(exists);
+        const id = saved.queue?.[saved.index];
+        const index = queue.indexOf(id);
+        return {
+          ...initial,
+          ...saved,
+          queue,
+          originalQueue: (saved.originalQueue ?? []).filter(exists),
+          index,
+          isOpen: Boolean(saved.isOpen) && index >= 0,
+          resumeAt: index >= 0 ? (saved.resumeAt ?? 0) : 0,
+        };
+      },
+      onRehydrateStorage: () => (state) => {
+        const song = getSong(state?.queue[state.index]);
+        if (song) setProgress(state.resumeAt, song.duration);
+      },
     }
-  },
+  )
+);
 
-  removeFromLiked: async (songId) => {
-    const newLikedSongs = get().likedSongs.filter((s) => s.id !== songId);
-    set({ likedSongs: newLikedSongs });
-    await AsyncStorage.setItem('likedSongs', JSON.stringify(newLikedSongs));
-  },
-
-  // ── State setters (called by AudioManager) ────────────────
-  setCurrentTime: (time)        => set({ currentTime: time }),
-  setDuration:    (duration)    => set({ duration }),
-  setIsPlaying:   (playing)     => set({ isPlaying: playing }),
-  setQueueIndex:  (index)       => set({ queueIndex: index }),
-}));
+/** The hymn that is loaded in the player, or null. */
+export const useCurrentSong = () => usePlayerStore((state) => getSong(state.queue[state.index]));

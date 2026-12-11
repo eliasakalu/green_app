@@ -1,115 +1,93 @@
-// screens/QueueScreen.js
-// ─────────────────────────────────────────────────────────────
-// Fix: replaced hardcoded paddingTop: 50 with SafeAreaView
-// so the header never clips on tall-notch Android/iOS devices.
-// ─────────────────────────────────────────────────────────────
 import React from 'react';
-import {
-  View, Text, StyleSheet, FlatList, TouchableOpacity,
-  Image, Alert, SafeAreaView,
-} from 'react-native';
-import { usePlayerStore } from '../store/usePlayerStore';
-import { useThemeStore } from '../store/useThemeStore';
-import { getImageSource } from '../utils/mediaSource';
-import { Trash2, ArrowLeft } from 'lucide-react-native';
+import { Alert, FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import EmptyState from '../components/EmptyState';
+import IconButton from '../components/IconButton';
+import SongRow from '../components/SongRow';
+import { ArrowLeft, ListMusic, Trash2 } from '../components/icons';
+import { getSong } from '../data/catalog';
+import { useBottomSpace } from '../hooks/useBottomSpace';
+import { usePlayerStore } from '../store/usePlayerStore';
+import { colors, useTheme } from '../theme';
 
 export default function QueueScreen({ navigation }) {
-  const { queue, removeFromQueue, clearQueue, setCurrentSong, stopPlayback } = usePlayerStore();
-  const { isDark, colors } = useThemeStore();
-  const theme = isDark ? colors.dark : colors.light;
+  const theme = useTheme();
   const { t } = useTranslation();
+  const insets = useSafeAreaInsets();
+  const bottomSpace = useBottomSpace();
+  const queue = usePlayerStore((s) => s.queue);
+  const index = usePlayerStore((s) => s.index);
+  const { jumpTo, removeFromQueue, clearUpcoming } = usePlayerStore.getState();
+  const hasUpcoming = index < queue.length - 1;
 
-  const playSongFromQueue = async (song) => {
-    await stopPlayback();
-    await setCurrentSong(song);
-    navigation.navigate('Player');
-  };
-
-  const handleRemoveFromQueue = (songId, songTitle) => {
-    Alert.alert('Remove from Queue', `Remove "${songTitle}" from queue?`, [
-      { text: 'Cancel', style: 'cancel' },
-      { text: 'Remove', style: 'destructive', onPress: () => removeFromQueue(songId) },
+  const confirmClear = () =>
+    Alert.alert(t('clear_queue'), t('clear_queue_confirm'), [
+      { text: t('cancel'), style: 'cancel' },
+      { text: t('clear_all'), style: 'destructive', onPress: clearUpcoming },
     ]);
-  };
-
-  const handleClearQueue = () => {
-    if (queue.length === 0) return;
-    Alert.alert('Clear Queue', `Remove all ${queue.length} songs?`, [
-      { text: 'Cancel',    style: 'cancel' },
-      { text: 'Clear All', style: 'destructive', onPress: () => clearQueue() },
-    ]);
-  };
-
-  const renderQueueItem = ({ item, index }) => (
-    <TouchableOpacity
-      style={[styles.queueItem, { borderBottomColor: theme.border }]}
-      onPress={() => playSongFromQueue(item)}
-    >
-      <Image source={getImageSource(item.cover_url)} style={styles.cover} />
-      <View style={styles.info}>
-        <Text style={[styles.title,  { color: theme.text }]}    numberOfLines={1}>{item.title}</Text>
-        <Text style={[styles.artist, { color: theme.subText }]}>{item.artist}</Text>
-      </View>
-      <View style={styles.rightActions}>
-        <Text style={[styles.position, { color: theme.subText }]}>#{index + 1}</Text>
-        <TouchableOpacity onPress={() => handleRemoveFromQueue(item.id, item.title)}>
-          <Trash2 color={theme.subText} size={20} />
-        </TouchableOpacity>
-      </View>
-    </TouchableOpacity>
-  );
 
   return (
-    // FIX: SafeAreaView replaces the hardcoded paddingTop: 50
-    <SafeAreaView style={[styles.safeContainer, { backgroundColor: theme.background }]}>
-      <View style={[styles.container, { backgroundColor: theme.background }]}>
-        <View style={styles.header}>
-          <TouchableOpacity onPress={() => navigation.goBack()}>
-            <ArrowLeft color={theme.text} size={24} />
-          </TouchableOpacity>
-          <Text style={[styles.headerTitle, { color: theme.text }]}>{t('queue')}</Text>
-          {queue.length > 0
-            ? <TouchableOpacity onPress={handleClearQueue}>
-                <Text style={styles.clearButton}>{t('clear_all')}</Text>
-              </TouchableOpacity>
-            : <View style={{ width: 60 }} />
-          }
-        </View>
-
-        {queue.length === 0 ? (
-          <View style={styles.emptyContainer}>
-            <Text style={[styles.emptyText,    { color: theme.subText }]}>{t('empty_queue')}</Text>
-            <Text style={[styles.emptySubtext, { color: theme.subText }]}>{t('next_hymn_add')}</Text>
-          </View>
-        ) : (
-          <FlatList
-            data={queue}
-            keyExtractor={(item, index) => `${item.id}-${index}`}
-            renderItem={renderQueueItem}
-            showsVerticalScrollIndicator={false}
-            contentContainerStyle={{ paddingBottom: 20 }}
-          />
-        )}
+    <View style={[styles.screen, { backgroundColor: theme.background, paddingTop: insets.top }]}>
+      <View style={styles.header}>
+        <IconButton icon={ArrowLeft} label={t('back')} color={theme.text} onPress={() => navigation.goBack()} style={styles.side} />
+        <Text style={[styles.headerTitle, { color: theme.text }]} numberOfLines={1}>{t('queue')}</Text>
+        <TouchableOpacity style={styles.side} onPress={confirmClear} disabled={!hasUpcoming} hitSlop={10}>
+          {hasUpcoming && <Text style={styles.clear}>{t('clear_all')}</Text>}
+        </TouchableOpacity>
       </View>
-    </SafeAreaView>
+
+      <FlatList
+        data={queue}
+        keyExtractor={String}
+        contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: bottomSpace, flexGrow: 1 }}
+        initialNumToRender={Math.max(12, index + 8)}
+        renderItem={({ item: id, index: position }) => {
+          const isCurrent = position === index;
+          return (
+            <>
+              {isCurrent && <Label text={t('now_playing')} />}
+              {position === index + 1 && <Label text={t('up_next')} />}
+              <View style={position < index && styles.played}>
+                <SongRow
+                  song={getSong(id)}
+                  number={position + 1}
+                  onPress={() => jumpTo(position)}
+                  right={
+                    isCurrent ? undefined : (
+                      <IconButton
+                        icon={Trash2}
+                        size={20}
+                        color={theme.subText}
+                        label={t('remove_from_queue')}
+                        style={styles.remove}
+                        onPress={() => removeFromQueue(id)}
+                      />
+                    )
+                  }
+                />
+              </View>
+            </>
+          );
+        }}
+        ListEmptyComponent={<EmptyState icon={ListMusic} title={t('empty_queue')} text={t('next_hymn_add')} />}
+      />
+    </View>
   );
 }
 
+function Label({ text }) {
+  const theme = useTheme();
+  return <Text style={[styles.label, { color: theme.subText }]}>{text}</Text>;
+}
+
 const styles = StyleSheet.create({
-  safeContainer:  { flex: 1 },
-  container:      { flex: 1 },
-  header:         { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 16 },
-  headerTitle:    { fontSize: 20, fontWeight: 'bold' },
-  clearButton:    { fontSize: 14, fontWeight: '500', color: '#E91429' },
-  queueItem:      { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 12, borderBottomWidth: 1 },
-  cover:          { width: 50, height: 50, borderRadius: 5, marginRight: 12 },
-  info:           { flex: 1 },
-  title:          { fontSize: 16, fontWeight: '500' },
-  artist:         { fontSize: 12, marginTop: 2 },
-  rightActions:   { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  position:       { fontSize: 12, fontWeight: '500' },
-  emptyContainer: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  emptyText:      { fontSize: 18, fontWeight: 'bold' },
-  emptySubtext:   { fontSize: 14, marginTop: 10, textAlign: 'center', paddingHorizontal: 40 },
+  screen: { flex: 1 },
+  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 8 },
+  headerTitle: { flex: 1, fontSize: 20, fontWeight: 'bold', textAlign: 'center' },
+  side: { width: 72, alignItems: 'flex-start' },
+  clear: { fontSize: 14, fontWeight: '600', color: colors.danger, alignSelf: 'flex-end' },
+  label: { fontSize: 12, fontWeight: '700', letterSpacing: 0.6, marginTop: 16, marginBottom: 4 },
+  played: { opacity: 0.5 },
+  remove: { marginRight: -12 },
 });

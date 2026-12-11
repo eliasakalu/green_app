@@ -1,7 +1,7 @@
-module.exports = function(api) {
+module.exports = function (api) {
   api.cache(true);
   return {
-    presets: ['babel-preset-expo'],
-    // Remove the plugins section or comment it out
+    // Lets the web preview load packages (zustand) that use import.meta.
+    presets: [['babel-preset-expo', { unstable_transformImportMeta: true }]],
   };
 };

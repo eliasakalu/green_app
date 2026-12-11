@@ -1,260 +1,142 @@
-import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, FlatList, TouchableOpacity, ActivityIndicator, ScrollView, Alert, Image } from 'react-native';
-import { Heart, Play, PlusCircle, ChevronRight } from 'lucide-react-native';
-import { useThemeStore } from '../store/useThemeStore';
-import { usePlayerStore } from '../store/usePlayerStore';
-import { getAllCategories, getSubcategoriesByCategory } from '../data/database';
+import React, { useState } from 'react';
+import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import PlaylistModal from '../components/PlaylistModal';
-
-// Hymnal category icon map — matches by category name (case-insensitive, partial match)
-const CATEGORY_ICON_MAP = [
-  { keywords: ['praise',  'prais'],           icon: '🙌' },
-  { keywords: ['worship', 'worsh'],           icon: '🛐' },
-  { keywords: ['prayer', 'pray'],             icon: '🙏' },
-  { keywords: ['christmas', 'advent', 'xmas'],icon: '🎄' },
-  { keywords: ['easter', 'resurrection'],     icon: '✝️' },
-  { keywords: ['holy spirit', 'spirit'],      icon: '🕊️' },
-  { keywords: ['communion', 'lord\'s supper', 'eucharist'], icon: '🍷' },
-  { keywords: ['baptism', 'baptis'],          icon: '💧' },
-  { keywords: ['faith', 'trust'],             icon: '⛪' },
-  { keywords: ['grace', 'mercy'],             icon: '🌿' },
-  { keywords: ['salvation', 'redeem', 'redemp'], icon: '✨' },
-  { keywords: ['mission', 'evangelism', 'gospel'], icon: '📖' },
-  { keywords: ['love', 'agape'],              icon: '❤️' },
-  { keywords: ['joy', 'rejoic'],              icon: '😊' },
-  { keywords: ['peace', 'comfort'],           icon: '☮️' },
-  { keywords: ['hope', 'promis'],             icon: '🌅' },
-  { keywords: ['creation', 'nature', 'earth'],icon: '🌍' },
-  { keywords: ['anthem', 'national'],         icon: '🎵' },
-  { keywords: ['morning', 'dawn'],            icon: '🌄' },
-  { keywords: ['evening', 'night', 'vesper'], icon: '🌙' },
-  { keywords: ['children', 'child', 'youth'], icon: '👶' },
-  { keywords: ['funeral', 'death', 'memorial'], icon: '🕯️' },
-  { keywords: ['wedding', 'marriage'],        icon: '💍' },
-  { keywords: ['harvest', 'thanksgiving'],    icon: '🌾' },
-  { keywords: ['doxology', 'glory', 'glorif'],icon: '👑' },
-  { keywords: ['hymn', 'song', 'music'],      icon: '🎶' },
-  { keywords: ['amharic', 'ethiopi', 'ሀ'],    icon: '🇪🇹' },
-  { keywords: ['english'],                    icon: '🇬🇧' },
-];
-
-const EARBUD_ICON = require('../icons/earbud.png');
-
-function getCategoryIcon(categoryName) {
-  if (!categoryName) return null;
-  const lower = categoryName.toLowerCase();
-  for (const entry of CATEGORY_ICON_MAP) {
-    if (entry.keywords.some((kw) => lower.includes(kw))) {
-      return entry.icon;
-    }
-  }
-  return null;
-}
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import IconButton from '../components/IconButton';
+import NameForm from '../components/NameForm';
+import Sheet from '../components/Sheet';
+import { ChevronRight, Heart, ListMusic, Play, PlusCircle } from '../components/icons';
+import { categories, getSongs } from '../data/catalog';
+import { useBottomSpace } from '../hooks/useBottomSpace';
+import { useHymnPlayer } from '../hooks/useHymnPlayer';
+import { useLibraryStore } from '../store/useLibraryStore';
+import { useUiStore } from '../store/useUiStore';
+import { colors, useTheme } from '../theme';
 
 export default function LibraryScreen({ navigation }) {
-  const { isDark, colors } = useThemeStore();
-  const { likedSongs, setCurrentSong, stopPlayback, playlists, deletePlaylist } = usePlayerStore();
-  const theme = isDark ? colors.dark : colors.light;
-  const [categories, setCategories] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [showPlaylistModal, setShowPlaylistModal] = useState(false);
+  const theme = useTheme();
   const { t } = useTranslation();
+  const insets = useSafeAreaInsets();
+  const bottomSpace = useBottomSpace({ inTabs: true });
+  const play = useHymnPlayer();
+  const likedCount = useLibraryStore((s) => s.likedIds.length);
+  const playlists = useLibraryStore((s) => s.playlists);
+  const [creating, setCreating] = useState(false);
 
-  useEffect(() => {
-    const load = async () => {
-      try {
-        const cats = await getAllCategories();
-        const catsWithSubs = await Promise.all(
-          cats.map(async (cat) => {
-            const subs = await getSubcategoriesByCategory(cat.id);
-            return { ...cat, subcategories: subs };
-          })
-        );
-        setCategories(catsWithSubs);
-      } catch (e) {
-        console.error('LibraryScreen load error:', e);
-      } finally {
-        setLoading(false);
-      }
-    };
-    load();
-  }, []);
-
-  const openLikedSongs = () => {
-    navigation.navigate('LikedSongs');
+  const create = (name) => {
+    useLibraryStore.getState().createPlaylist(name);
+    setCreating(false);
+    useUiStore.getState().showToast(t('toast_created'));
   };
-
-  const playPlaylist = async (playlist) => {
-    if (playlist.songs && playlist.songs.length > 0) {
-      await stopPlayback();
-      await setCurrentSong(playlist.songs[0]);
-      if (playlist.songs.length > 1) {
-        const { addMultipleToQueue } = usePlayerStore.getState();
-        await addMultipleToQueue(playlist.songs.slice(1));
-      }
-      navigation.navigate('Player');
-    }
-  };
-
-  const handleDeletePlaylist = (playlist) => {
-    Alert.alert('Delete Playlist', `Delete "${playlist.name}"?`, [
-      { text: 'Cancel', style: 'cancel' },
-      { text: 'Delete', style: 'destructive', onPress: () => deletePlaylist(playlist.id) },
-    ]);
-  };
-
-  const renderCategory = ({ item }) => {
-    const emoji = getCategoryIcon(item.name);
-
-    return (
-      <TouchableOpacity
-        style={[styles.categoryCard, { backgroundColor: theme.card }]}
-        onPress={() =>
-          navigation.navigate('Category', {
-            categoryId: item.id,
-            categoryName: item.name,
-            categoryColor: item.color,
-            categoryIcon: emoji,
-          })
-        }
-      >
-        <View style={[styles.categoryIconWrapper, { backgroundColor: (item.color || colors.primary) + '22' }]}>
-          {emoji ? (
-            <Text style={styles.categoryIcon}>{emoji}</Text>
-          ) : (
-            <Image
-              source={EARBUD_ICON}
-              style={[styles.categoryIconImg, { tintColor: item.color || colors.primary }]}
-              resizeMode="contain"
-            />
-          )}
-        </View>
-        <View style={styles.categoryInfo}>
-          <Text style={[styles.categoryName, { color: theme.text }]}>{item.name}</Text>
-          <Text style={[styles.categoryCount, { color: theme.subText }]}>
-            {item.subcategories.length} {t('collections')}
-          </Text>
-        </View>
-        <ChevronRight color={theme.subText} size={18} />
-      </TouchableOpacity>
-    );
-  };
-
-  const renderPlaylist = ({ item }) => (
-    <TouchableOpacity
-      style={[styles.playlistCard, { backgroundColor: theme.card }]}
-      onPress={() => playPlaylist(item)}
-      onLongPress={() => handleDeletePlaylist(item)}
-    >
-      <View style={[styles.playlistIcon, { backgroundColor: colors.primary + '33' }]}>
-        <Image source={EARBUD_ICON} style={{ width: 24, height: 24, tintColor: colors.primary }} />
-      </View>
-      <View style={styles.playlistInfo}>
-        <Text style={[styles.playlistName, { color: theme.text }]}>{item.name}</Text>
-        <Text style={[styles.playlistCount, { color: theme.subText }]}>{item.song_count || 0} {t('songs')}</Text>
-      </View>
-      <Play color={theme.subText} size={20} />
-    </TouchableOpacity>
-  );
 
   return (
-    <ScrollView style={[styles.container, { backgroundColor: theme.background }]}>
-      <View style={styles.header}>
+    <View style={[styles.screen, { backgroundColor: theme.background }]}>
+      <ScrollView
+        contentContainerStyle={{ paddingTop: insets.top + 16, paddingBottom: bottomSpace, paddingHorizontal: 20 }}
+        showsVerticalScrollIndicator={false}
+      >
         <Text style={[styles.headerTitle, { color: theme.text }]}>{t('your_library')}</Text>
-      </View>
 
-      <TouchableOpacity style={[styles.likedSection, { backgroundColor: theme.card }]} onPress={openLikedSongs}>
-        <View style={[styles.likedIcon, { backgroundColor: colors.primary }]}>
-          <Heart color="#fff" size={28} fill="#fff" />
+        <Card style={styles.liked} onPress={() => navigation.navigate('LikedSongs')}>
+          <View style={[styles.likedIcon, { backgroundColor: colors.primary }]}>
+            <Heart color="#fff" size={28} fill="#fff" />
+          </View>
+          <CardText title={t('liked_hyms')} detail={`${likedCount} ${t('songs')}`} large />
+          <ChevronRight color={theme.subText} size={20} />
+        </Card>
+
+        <View style={styles.sectionHeader}>
+          <Text style={[styles.sectionTitle, { color: theme.text }]}>{t('your_playlist')}</Text>
+          <IconButton icon={PlusCircle} label={t('create_new_playlist')} color={theme.accent} onPress={() => setCreating(true)} style={styles.add} />
         </View>
-        <View style={styles.likedInfo}>
-          <Text style={[styles.likedTitle, { color: theme.text }]}>{t('liked_hyms')}</Text>
-          <Text style={[styles.likedCount, { color: theme.subText }]}>{likedSongs.length} {t('songs')}</Text>
+
+        {playlists.length === 0 ? (
+          <TouchableOpacity
+            style={[styles.emptyPlaylists, { backgroundColor: theme.card }]}
+            onPress={() => setCreating(true)}
+          >
+            <PlusCircle color={theme.subText} size={40} />
+            <Text style={[styles.emptyText, { color: theme.subText }]}>{t('create_your_playlist')}</Text>
+          </TouchableOpacity>
+        ) : (
+          playlists.map((playlist) => (
+            <Card key={playlist.id} onPress={() => navigation.navigate('Playlist', { playlistId: playlist.id })}>
+              <View style={[styles.cardIcon, { backgroundColor: `${colors.primary}33` }]}>
+                <ListMusic color={theme.accent} size={24} />
+              </View>
+              <CardText title={playlist.name} detail={`${playlist.songIds.length} ${t('songs')}`} />
+              {playlist.songIds.length > 0 && (
+                <IconButton
+                  icon={Play}
+                  size={20}
+                  color={theme.subText}
+                  label={`${t('play')} ${playlist.name}`}
+                  onPress={() => play(getSongs(playlist.songIds))}
+                />
+              )}
+            </Card>
+          ))
+        )}
+
+        <View style={styles.sectionHeader}>
+          <Text style={[styles.sectionTitle, { color: theme.text }]}>{t('all_categories')}</Text>
         </View>
-        {likedSongs.length > 0 && <ChevronRight color={theme.subText} size={20} />}
-      </TouchableOpacity>
+        {categories.map((category) => (
+          <Card key={category.id} onPress={() => navigation.navigate('Category', { categoryId: category.id })}>
+            <Image source={category.image} style={styles.cardIcon} resizeMethod="resize" />
+            <CardText
+              title={category.name}
+              detail={`${category.subcategories.length} ${t('collections')} · ${category.songCount} ${t('songs')}`}
+            />
+            <ChevronRight color={theme.subText} size={18} />
+          </Card>
+        ))}
+      </ScrollView>
 
-      {/* Playlists Section */}
-      <View style={styles.playlistsHeader}>
-        <Text style={[styles.sectionTitle, { color: theme.text }]}>{t('your_playlist')}</Text>
-        <TouchableOpacity onPress={() => setShowPlaylistModal(true)}>
-          <PlusCircle color={colors.primary} size={24} />
-        </TouchableOpacity>
-      </View>
+      <Sheet visible={creating} title={t('create_new_playlist')} onClose={() => setCreating(false)}>
+        <NameForm submitLabel={t('create')} onSubmit={create} onCancel={() => setCreating(false)} />
+      </Sheet>
+    </View>
+  );
+}
 
-      {playlists && playlists.length > 0 ? (
-        <FlatList
-          data={playlists}
-          keyExtractor={(item) => item.id}
-          renderItem={renderPlaylist}
-          scrollEnabled={false}
-          contentContainerStyle={styles.playlistsList}
-        />
-      ) : (
-        <TouchableOpacity
-          style={[styles.emptyPlaylists, { backgroundColor: theme.card }]}
-          onPress={() => setShowPlaylistModal(true)}
-        >
-          <PlusCircle color={theme.subText} size={40} />
-          <Text style={[styles.emptyPlaylistsText, { color: theme.subText }]}>{t('create_your_playlist')}</Text>
-        </TouchableOpacity>
-      )}
+function Card({ style, onPress, children }) {
+  const theme = useTheme();
+  return (
+    <TouchableOpacity
+      style={[styles.card, { backgroundColor: theme.card }, style]}
+      onPress={onPress}
+      accessibilityRole="button"
+    >
+      {children}
+    </TouchableOpacity>
+  );
+}
 
-      <Text style={[styles.sectionTitle, { color: theme.text }]}>{t('all_categories')}</Text>
-
-      {loading ? (
-        <View style={styles.centered}>
-          <ActivityIndicator size="large" color={colors.primary} />
-        </View>
-      ) : (
-        <FlatList
-          data={categories}
-          keyExtractor={(item) => item.id}
-          renderItem={renderCategory}
-          scrollEnabled={false}
-          contentContainerStyle={styles.listContent}
-        />
-      )}
-
-      <View style={{ height: 80 }} />
-
-      <PlaylistModal
-        visible={showPlaylistModal}
-        onClose={() => setShowPlaylistModal(false)}
-        song={null}
-        onSuccess={() => {}}
-      />
-    </ScrollView>
+function CardText({ title, detail, large = false }) {
+  const theme = useTheme();
+  return (
+    <View style={styles.cardText}>
+      <Text style={[styles.cardTitle, large && styles.cardTitleLarge, { color: theme.text }]} numberOfLines={1}>{title}</Text>
+      <Text style={[styles.cardDetail, { color: theme.subText }]}>{detail}</Text>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1 },
-  centered: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  header: { paddingTop: 60, paddingHorizontal: 20, paddingBottom: 20 },
-  headerTitle: { fontSize: 28, fontWeight: 'bold' },
-  likedSection: { flexDirection: 'row', alignItems: 'center', marginHorizontal: 20, marginBottom: 25, padding: 15, borderRadius: 15 },
+  screen: { flex: 1 },
+  headerTitle: { fontSize: 28, fontWeight: 'bold', marginBottom: 20 },
+  card: { flexDirection: 'row', alignItems: 'center', padding: 14, borderRadius: 12, marginBottom: 12 },
+  cardIcon: { width: 50, height: 50, borderRadius: 12, justifyContent: 'center', alignItems: 'center', marginRight: 15 },
+  cardText: { flex: 1, minWidth: 0 },
+  cardTitle: { fontSize: 16, fontWeight: 'bold' },
+  cardTitleLarge: { fontSize: 18 },
+  cardDetail: { fontSize: 12, marginTop: 4 },
+  liked: { borderRadius: 15, marginBottom: 8 },
   likedIcon: { width: 60, height: 60, borderRadius: 10, justifyContent: 'center', alignItems: 'center', marginRight: 15 },
-  likedInfo: { flex: 1 },
-  likedTitle: { fontSize: 18, fontWeight: 'bold' },
-  likedCount: { fontSize: 13, marginTop: 4 },
-  sectionTitle: { fontSize: 20, fontWeight: 'bold', marginHorizontal: 20, marginBottom: 15 },
-  playlistsHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginHorizontal: 20, marginBottom: 15 },
-  playlistsList: { paddingHorizontal: 20, paddingBottom: 20 },
-  playlistCard: { flexDirection: 'row', alignItems: 'center', padding: 15, borderRadius: 12, marginBottom: 12 },
-  playlistIcon: { width: 50, height: 50, borderRadius: 10, justifyContent: 'center', alignItems: 'center', marginRight: 15 },
-  playlistInfo: { flex: 1 },
-  playlistName: { fontSize: 16, fontWeight: 'bold' },
-  playlistCount: { fontSize: 12, marginTop: 4 },
-  emptyPlaylists: { alignItems: 'center', justifyContent: 'center', padding: 40, marginHorizontal: 20, borderRadius: 15, marginBottom: 25 },
-  emptyPlaylistsText: { fontSize: 16, marginTop: 10, textAlign: 'center' },
-  listContent: { paddingHorizontal: 20, paddingBottom: 20 },
-  categoryCard: { flexDirection: 'row', alignItems: 'center', padding: 15, borderRadius: 12, marginBottom: 12 },
-  categoryIconWrapper: { width: 48, height: 48, borderRadius: 12, justifyContent: 'center', alignItems: 'center', marginRight: 15 },
-  categoryIcon: { fontSize: 26 },
-  categoryIconImg: { width: 28, height: 28 },
-  categoryInfo: { flex: 1 },
-  categoryName: { fontSize: 16, fontWeight: 'bold' },
-  categoryCount: { fontSize: 12, marginTop: 4 },
+  sectionHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', minHeight: 44, marginTop: 8, marginBottom: 6 },
+  sectionTitle: { fontSize: 20, fontWeight: 'bold' },
+  add: { marginRight: -10 },
+  emptyPlaylists: { alignItems: 'center', justifyContent: 'center', padding: 34, borderRadius: 15, marginBottom: 8 },
+  emptyText: { fontSize: 16, marginTop: 10, textAlign: 'center' },
 });

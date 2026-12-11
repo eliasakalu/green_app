@@ -1,25 +1,19 @@
 // data/seedData.js
 // ─────────────────────────────────────────────────────────────
-// THIS IS THE ONLY FILE YOU EDIT TO ADD SONGS.
-// Add as many songs as you want, no limit.
-// This data is inserted into SQLite once on first app launch.
+// THIS IS THE ONLY FILE YOU EDIT TO ADD HYMNS.
+//
+// After editing it, run:   npm run hymns:sync
+// That command checks every hymn (ids, audio files, pictures, lyric
+// timings) and measures the real length of every recording.
 //
 // RULES:
-//  • Every song id must be a UNIQUE number across ALL songs
-//  • Every subcategory id must be a UNIQUE string across ALL subcategories
-//  • audio_url can be a remote URL or local require()
-//  • cover_url can be a remote URL or local require()
-//  • image on category/subcategory → local require() — this is the card background image
-//  • duration is in seconds
-//  • lyrics: [] is fine if you have no lyrics
-//
-// ID RANGES — follow this to never get duplicate IDs:
-//  Category 1 (yewede_amet)       →  songs   1 –  99
-//  Category 2 (st_john)           →  songs 200 – 299
-//  Category 3 (yemeskel_beal)     →  songs 300 – 399
-//  Category 4 (yearsema_mezmurat) →  songs 400 – 499
-//  Category 5 (yemikael_mezmur)   →  songs 500 – 599
-//  Category 6 (yehizbala_mezmur)  →  songs 600 – 699
+//  • Every song id must be a UNIQUE number, and must never be reused or
+//    changed: favourites and playlists on people's phones refer to it.
+//  • Every subcategory id must be a UNIQUE string.
+//  • audio_url / cover_url / image → local require().
+//  • A hymn without audio_url is shown as "lyrics only".
+//  • duration may be left out; the sync command measures it.
+//  • lyrics: [] is fine. timestamp is in seconds.
 // ─────────────────────────────────────────────────────────────
 
 export const seedData = {
@@ -30,7 +24,6 @@ export const seedData = {
     {
       id: 'holy_trinity',
       name: 'የቅድስት ሥላሴ መዝሙራት',
-      icon: require('../icons/playlist.png'), 
       color: '#45B7D1',
       image: require('../assets/images/silase.jpg'), 
       subcategories: [
@@ -486,12 +479,12 @@ export const seedData = {
                   genre: 'ዕዝል / አራራይ',
                   lyrics: [
                     { timestamp: 0, text: 'ሥላሴን አመስግኑ(2) የምድር ፍጥረታት ዘምሩ እልል በሉ' },
-                    { timestamp: 20, text: 'በስመ አብ ወወልድ ወመንፈስ ቅዱስ ምስጋና ይገባል ከምንም በፊት' },
+                    { timestamp: 28, text: 'በስመ አብ ወወልድ ወመንፈስ ቅዱስ ምስጋና ይገባል ከምንም በፊት' },
                     { timestamp: 40, text: 'ዓለማትን ሁሉ ከፈጠረ ጌታ ምስጋና ይገባል ከጠዋት እስከ ማታ' },
-                    { timestamp: 60, text: 'ኪሩቤል ሱራፌል የሚያመሰግኑህ መላእክት በሰማይ የሚዘምሩልህ' },
-                    { timestamp: 80, text: 'እኛም የአዳም ልጆች እንዘምራለን በሰማይ በምድር እንጠራሃለን' },
-                    { timestamp: 100, text: 'ብራብ በሥላሴ እጠግባለሁኝ ብጠማም በአምላኬ እረካለሁኝ' },
-                    { timestamp: 120, text: 'ሥላሴ አምባዬ ክብሬም ናቸውና ሁሌም ይመሩኛል በሕይወት ጎዳና' }
+                    { timestamp: 54, text: 'ኪሩቤል ሱራፌል የሚያመሰግኑህ መላእክት በሰማይ የሚዘምሩልህ' },
+                    { timestamp: 116, text: 'እኛም የአዳም ልጆች እንዘምራለን በሰማይ በምድር እንጠራሃለን' },
+                    { timestamp: 118, text: 'ብራብ በሥላሴ እጠግባለሁኝ ብጠማም በአምላኬ እረካለሁኝ' },
+                    { timestamp: 129, text: 'ሥላሴ አምባዬ ክብሬም ናቸውና ሁሌም ይመሩኛል በሕይወት ጎዳና' }
                   ],
                 },
 
@@ -847,7 +840,6 @@ export const seedData = {
     {
       id: 'yeketera_mezmurat',
       name: 'የከተራ መዝሙራት',
-      icon: require('../icons/playlist.png'),
       color: '#FF6B6B',
       image: require('../assets/images/ketera.jpg'), 
       subcategories: [
@@ -1023,7 +1015,6 @@ export const seedData = {
     {
       id: 'yetimket_mezmur',
       name: 'የጥምቀት መዝሙራት',
-      icon: require('../icons/playlist.png'),
       color: '#fa4343',
       image: require('../assets/images/timket.jpg'), 
       subcategories: [
@@ -1573,7 +1564,6 @@ export const seedData = {
     {
       id: 'yekana_mezmur',
       name: 'የቃና መዝሙራት',
-      icon: require('../icons/playlist.png'),
       color: '#FF6B6B',
       image: require('../assets/images/kanazegelila.png'), 
       subcategories: [
@@ -1765,7 +1755,6 @@ export const seedData = {
 //     {
 //       id: 'kirkosweeyeluta_mezmur',
 //       name: 'የሰማዕቱ ቅዱስ ቂርቆስ እና የእናቱ መዝሙራት',
-//       icon: require('../icons/playlist.png'),
 //       color: '#FF6B6B',
 //       image: require('../assets/images/kirkos.jpg'), 
 //       subcategories: [
@@ -1993,7 +1982,6 @@ export const seedData = {
     {
       id: 'zemawi_mezmurat',
       name: 'የዘመነ መርዓዊ መዝሙራት',
-      icon: require('../icons/playlist.png'),
       color: '#FF6B6B',
       image: require('../assets/images/mushra.jpg'), 
       subcategories: [
@@ -2699,7 +2687,6 @@ export const seedData = {
     {
       id: 'yewede_amet',
       name: 'የዓወደ ዓመት መዝሙራት',
-      icon: require('../icons/playlist.png'),
       color: '#FF6B6B',
       image: require('../assets/images/awdeamet.jpg'), 
       subcategories: [
@@ -2883,7 +2870,7 @@ export const seedData = {
 
         {
           id: 'yewede_amet_geez_1',
-          name: 'ግዕዝ 1',
+          name: 'ግእዝ 1',
           image: require('../assets/images/awdeamet.jpg'), 
           songs: [
             {
@@ -2893,7 +2880,7 @@ export const seedData = {
               cover_url: require('../assets/images/awdeamet.jpg'),
               // audio_url: 'TODO: add local file for song id 173',
               duration: 285,
-              genre: 'ግዕዝ 1',
+              genre: 'ግእዝ 1',
               lyrics: [
               { timestamp: 0, text: 'እሰይ ደስ ይስ ይበላችሁ /፪/' },
               { timestamp: 5, text: 'ቅዱስ ዮሐንስ መጣላችሁ' },
@@ -3010,7 +2997,6 @@ export const seedData = {
     {
       id: 'st_john',
       name: 'የቅዱስ ዮሐንስ መዝሙራት',
-      icon: require('../icons/playlist.png'),
       color: '#45B7D1',
       image: require('../assets/images/yohannes.jpg'), 
       subcategories: [
@@ -3271,7 +3257,6 @@ export const seedData = {
     {
       id: 'yedebretabor_mezmur',
       name: 'የደብረ ታቦር መዝሙር ',
-      icon: require('../icons/playlist.png'),
       color: '#45B7D1',
       image: require('../assets/images/debretabor.png'), 
       subcategories: [
@@ -3433,7 +3418,6 @@ export const seedData = {
     {
       id: 'yemeskel_beal',
       name: 'የመስቀል መዝሙራት',
-      icon: require('../icons/playlist.png'),
       color: '#45B7D1',
       image: require('../assets/images/meskel.jpg'), 
       subcategories: [
@@ -4171,7 +4155,6 @@ export const seedData = {
     {
       id: 'yearsema_mezmurat',
       name: 'የቅድስት አርሴማ መዝሙራት',
-      icon: require('../icons/playlist.png'),
       color: '#45B7D1',
       image: require('../assets/images/arsema.jpg'), 
       subcategories: [
@@ -4325,7 +4308,6 @@ export const seedData = {
     {
       id: 'yelidet_mezmurat',
       name: 'የልደት መዝሙራት',
-      icon: require('../icons/playlist.png'),
       color: '#45B7D1',
       image: require('../assets/images/lidet.jpg'), 
       subcategories: [
@@ -4839,7 +4821,6 @@ export const seedData = {
     {
       id: 'yemikael_mezmur',
       name: 'የቅዱስ ሚካኤል መዝሙራት',
-      icon: require('../icons/playlist.png'),
       color: '#d1cf45',
       image: require('../assets/images/mikael.jpg'), 
       subcategories: [
@@ -5504,7 +5485,6 @@ export const seedData = {
     {
       id: 'yemsgana_mezmurat',
       name: 'የምስጋና መዝሙራት',
-      icon: require('../icons/playlist.png'),
       color: '#d1c845',
       image: require('../assets/images/misgana.jpg'), 
       subcategories: [
@@ -5924,7 +5904,6 @@ export const seedData = {
     {
       id: 'yekuskuam_mezmur',
       name: 'የቁስቋም መዝሙራት',
-      icon: require('../icons/playlist.png'),
       color: '#cfd145',
       image: require('../assets/images/kuskuam.jpg'), 
       subcategories: [
@@ -6285,7 +6264,6 @@ export const seedData = {
     {
       id: 'yebata_mezmur',
       name: 'የበዓታ ለማርያም መዝሙራት',
-      icon: require('../icons/playlist.png'),
       color: '#d1b045',
       image: require('../assets/images/beata.png'), 
       subcategories: [

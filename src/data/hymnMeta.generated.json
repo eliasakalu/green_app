@@ -1,0 +1,1550 @@
+{
+ "1": {
+  "duration": 37.3,
+  "latin": "Hayle Yeslase"
+ },
+ "2": {
+  "duration": 43.1,
+  "latin": "Tenageru"
+ },
+ "3": {
+  "duration": 65.1,
+  "latin": "Kulu Zefekede"
+ },
+ "4": {
+  "duration": 109.5,
+  "latin": "Neamen Beabe"
+ },
+ "5": {
+  "duration": 42.7,
+  "latin": "Hail Yeegzaber New"
+ },
+ "6": {
+  "duration": 47.5,
+  "latin": "Enze Yiblu"
+ },
+ "7": {
+  "duration": 77.1,
+  "latin": "Ethiopia Tabese"
+ },
+ "8": {
+  "duration": 62,
+  "latin": "Aateb"
+ },
+ "9": {
+  "duration": 149.8,
+  "latin": "Haleluya"
+ },
+ "10": {
+  "duration": 87.4,
+  "latin": "Emkulu Yeheys"
+ },
+ "11": {
+  "duration": 54.1,
+  "latin": "Besmam Weweld"
+ },
+ "12": {
+  "duration": 45.5,
+  "latin": "Yeab Tsega"
+ },
+ "13": {
+  "duration": 68.8,
+  "latin": "Akedem"
+ },
+ "14": {
+  "duration": 147.3,
+  "latin": "Yiredeane"
+ },
+ "15": {
+  "duration": 50.8,
+  "latin": "Asergeweni Silase"
+ },
+ "16": {
+  "duration": 46.4,
+  "latin": "Zintu Kulu Kone"
+ },
+ "17": {
+  "duration": 87,
+  "latin": "Kulu Yisegde"
+ },
+ "18": {
+  "duration": 57.1,
+  "latin": "Yemaysanew Amlak"
+ },
+ "19": {
+  "duration": 56.3,
+  "latin": "Egziabher Birhanena Medhanitenew"
+ },
+ "20": {
+  "duration": 66.8,
+  "latin": "Zeyamre"
+ },
+ "21": {
+  "duration": 193.6,
+  "latin": "Tabote Higu"
+ },
+ "22": {
+  "duration": 59,
+  "latin": "Serawite Melaktu"
+ },
+ "23": {
+  "duration": 47.8,
+  "latin": "Weybello Lenoh"
+ },
+ "24": {
+  "duration": 58.6,
+  "latin": "Seale Muse"
+ },
+ "25": {
+  "duration": 56.7,
+  "latin": "Zebesemayni"
+ },
+ "26": {
+  "duration": 58.5,
+  "latin": "Mebreke Sibhat"
+ },
+ "27": {
+  "duration": 69.2,
+  "latin": "Sibhat Leab"
+ },
+ "28": {
+  "duration": 66.4,
+  "latin": "Haleluya2"
+ },
+ "29": {
+  "duration": 65.9,
+  "latin": "Sibhat Wekibru"
+ },
+ "30": {
+  "duration": 77.4,
+  "latin": "Abrham Wesedo"
+ },
+ "31": {
+  "duration": 72.5,
+  "latin": "Wesa Emdrekaran"
+ },
+ "32": {
+  "duration": 48.6,
+  "latin": "Lezih Ladersen"
+ },
+ "33": {
+  "duration": 190.7,
+  "latin": "Etgdfene"
+ },
+ "34": {
+  "duration": 129,
+  "latin": "Silasen Amesgnu"
+ },
+ "35": {
+  "duration": 45.6,
+  "latin": "Esme Albne"
+ },
+ "36": {
+  "duration": 35,
+  "latin": "Aman Be Aman Yesilaseachiru"
+ },
+ "37": {
+  "duration": 339.6,
+  "latin": "Yehayalan Hayal"
+ },
+ "38": {
+  "duration": 51.5,
+  "latin": "Zemertileki"
+ },
+ "39": {
+  "duration": 246.4,
+  "latin": "Aman Be Aman Yesilaserejimu"
+ },
+ "40": {
+  "duration": 96.1,
+  "latin": "Zesemay Gebre"
+ },
+ "41": {
+  "duration": 146.8,
+  "latin": "Legetaye Legizaber"
+ },
+ "42": {
+  "duration": 79,
+  "latin": "Wemenu Mahari"
+ },
+ "43": {
+  "duration": 82.4,
+  "latin": "Semaye Beab"
+ },
+ "44": {
+  "duration": 37.4,
+  "latin": "Silase Titremem Short"
+ },
+ "45": {
+  "duration": 180.2,
+  "latin": "Silase Titremem Long"
+ },
+ "46": {
+  "duration": 74.2,
+  "latin": "Zemkidme Aleme"
+ },
+ "47": {
+  "duration": 34.9,
+  "latin": "Aaktwo Wesebhwo"
+ },
+ "48": {
+  "duration": 59.1,
+  "latin": "Zeyhayd Ayne"
+ },
+ "49": {
+  "duration": 98.9,
+  "latin": "Esat Siru"
+ },
+ "50": {
+  "duration": 49.8,
+  "latin": "Beselotu Lenoh"
+ },
+ "51": {
+  "duration": 45.8,
+  "latin": "Nigus Wetu"
+ },
+ "52": {
+  "duration": 46.4,
+  "latin": "Emert Elet"
+ },
+ "53": {
+  "duration": 150,
+  "latin": "Ante Abune Wemne"
+ },
+ "54": {
+  "duration": 72.6,
+  "latin": "Leul Egziabher Yesilase"
+ },
+ "55": {
+  "duration": 144.4,
+  "latin": "Yesilasen Member"
+ },
+ "56": {
+  "duration": 55,
+  "latin": "Werede Welde"
+ },
+ "57": {
+  "duration": 90.3,
+  "latin": "Hore Eyesus 1"
+ },
+ "58": {
+  "duration": 61.4,
+  "latin": "Befisha Webeselame"
+ },
+ "59": {
+  "duration": 57.9,
+  "latin": "Yitfesah Semay"
+ },
+ "60": {
+  "duration": 49.2,
+  "latin": "Hadigo Tesa 2"
+ },
+ "61": {
+  "duration": 42.4,
+  "latin": "Ehe Hadigo Tesa"
+ },
+ "62": {
+  "duration": 71.1,
+  "latin": "Kidus Egziabher"
+ },
+ "63": {
+  "duration": 17.8,
+  "latin": "wewesa beselame"
+ },
+ "64": {
+  "duration": 39.8,
+  "latin": "hadigo tesa 1"
+ },
+ "65": {
+  "duration": 46.5,
+  "latin": "Eyesus hore"
+ },
+ "66": {
+  "duration": 50.5,
+  "latin": "Kirstis Tewelde Kirstos"
+ },
+ "67": {
+  "duration": 92,
+  "latin": "Hale Hale Luya2"
+ },
+ "68": {
+  "duration": 81,
+  "latin": "Mesa Kale 1 1"
+ },
+ "69": {
+  "duration": 61,
+  "latin": "Mesa Kale 2 "
+ },
+ "70": {
+  "duration": 36.5,
+  "latin": "Metsa kal kutr3"
+ },
+ "71": {
+  "duration": 41.7,
+  "latin": "Beede Yohannes Tetemke"
+ },
+ "72": {
+  "duration": 42.3,
+  "latin": "Yohansni Halo Yatemk"
+ },
+ "73": {
+  "duration": 44.4,
+  "latin": "Atmeko Bemay"
+ },
+ "74": {
+  "duration": 46.3,
+  "latin": "Timketke"
+ },
+ "75": {
+  "duration": 46.6,
+  "latin": "Ned Lemaybahr Kebebo"
+ },
+ "76": {
+  "duration": 79.8,
+  "latin": "Timkete Amsa"
+ },
+ "77": {
+  "duration": 169.6,
+  "latin": "Yibelo Menfeskiduse"
+ },
+ "78": {
+  "duration": 43.4,
+  "latin": "Bewengelu Yamenachu"
+ },
+ "79": {
+  "duration": 40.8,
+  "latin": "Semayawi"
+ },
+ "80": {
+  "duration": 47.9,
+  "latin": "Bahre Zenegede"
+ },
+ "81": {
+  "duration": 50.7,
+  "latin": "Kirstos Tewelde Wetetemke"
+ },
+ "82": {
+  "duration": 147.1,
+  "latin": "Bezarew Timketu"
+ },
+ "83": {
+  "duration": 248,
+  "latin": "Amlake Yordanos"
+ },
+ "84": {
+  "duration": 393.2,
+  "latin": "Gineyu Leegzaber"
+ },
+ "85": {
+  "duration": 264.7,
+  "latin": "Yealemn Bedeln"
+ },
+ "86": {
+  "duration": 17.8,
+  "latin": "wewesa beselame"
+ },
+ "87": {
+  "duration": 53.7,
+  "latin": "Enze Hisan Like"
+ },
+ "88": {
+  "duration": 66.4,
+  "latin": "Wetemeselu"
+ },
+ "89": {
+  "duration": 59.8,
+  "latin": "Sobe mets kal"
+ },
+ "90": {
+  "duration": 41.3,
+  "latin": "Yohannes atmeko"
+ },
+ "91": {
+  "duration": 37.3,
+  "latin": "Aman Beaman"
+ },
+ "92": {
+  "duration": 40.7,
+  "latin": "Ankerwo lemaye"
+ },
+ "93": {
+  "duration": 95.6,
+  "latin": "Kedingel Tweldo Egnan"
+ },
+ "94": {
+  "duration": 117.3,
+  "latin": "Timkete Bahre"
+ },
+ "95": {
+  "duration": 54.3,
+  "latin": "Weste mahtsene dengele"
+ },
+ "96": {
+  "duration": 74.9,
+  "latin": "Leul egziabher yetmket"
+ },
+ "97": {
+  "duration": 142.3,
+  "latin": "Yohanesni yatemk"
+ },
+ "98": {
+  "duration": 41,
+  "latin": "Bekemesemayne"
+ },
+ "99": {
+  "duration": 61.8,
+  "latin": "Enzesiwer Tamre"
+ },
+ "100": {
+  "duration": 49,
+  "latin": "enzesiwr emne"
+ },
+ "101": {
+  "duration": 42.1,
+  "latin": "tamre wemenkre hana"
+ },
+ "102": {
+  "duration": 172.2,
+  "latin": "Kana Zegelila"
+ },
+ "103": {
+  "duration": 30.9,
+  "latin": "Bekanazegelila Achru"
+ },
+ "104": {
+  "duration": 41,
+  "latin": "Ezrani Tenagera"
+ },
+ "105": {
+  "duration": 208.3,
+  "latin": "Bekibir Zufanu"
+ },
+ "106": {
+  "duration": 61,
+  "latin": "Bekana Zegelila"
+ },
+ "107": {
+  "duration": 158.8,
+  "latin": "Adamn Yaltewew"
+ },
+ "121": {
+  "duration": 62.9,
+  "latin": "yom nefseke"
+ },
+ "122": {
+  "duration": 43.8,
+  "latin": "Mesa Zemesa"
+ },
+ "123": {
+  "duration": 90,
+  "latin": "Mesa Merawi"
+ },
+ "124": {
+  "duration": 47.9,
+  "latin": "Desalate"
+ },
+ "125": {
+  "duration": 159.5,
+  "latin": "Merawi Semayawi"
+ },
+ "126": {
+  "duration": 51.1,
+  "latin": "Kahnat Tensu"
+ },
+ "127": {
+  "duration": 198.7,
+  "latin": "Dink New Betam"
+ },
+ "128": {
+  "duration": 207.2,
+  "latin": "Des yibelen amelales"
+ },
+ "129": {
+  "duration": 172.2,
+  "latin": "Kana Zegelila"
+ },
+ "130": {
+  "duration": 119.6,
+  "latin": "Demeke aberalen"
+ },
+ "131": {
+  "duration": 49.2,
+  "latin": "Merawi Sibuh"
+ },
+ "132": {
+  "duration": 154.6,
+  "latin": "Huletum And Honu Zare"
+ },
+ "133": {
+  "duration": 63.2,
+  "latin": "Des ale geta"
+ },
+ "134": {
+  "duration": 42.2,
+  "latin": "Eyakemwehana Mushrochu"
+ },
+ "135": {
+  "duration": 156.1,
+  "latin": "Nu Temelketuln"
+ },
+ "136": {
+  "duration": 157.9,
+  "latin": "Netsehet dengel"
+ },
+ "137": {
+  "duration": 40.6,
+  "latin": "Weemeako"
+ },
+ "138": {
+  "duration": 51.9,
+  "latin": "Nisebho Leamlake Ezra"
+ },
+ "139": {
+  "duration": 325.7,
+  "latin": "Ellel ell Yesergo ling"
+ },
+ "140": {
+  "duration": 144.4,
+  "latin": "Yitbarek endabrham"
+ },
+ "141": {
+  "duration": 175.6,
+  "latin": "Sobe Semayne Zena"
+ },
+ "142": {
+  "duration": 101.4,
+  "latin": "Ehe Tebelo Merat"
+ },
+ "143": {
+  "duration": 237.2,
+  "latin": "Desalachew Longu"
+ },
+ "144": {
+  "duration": 185.3,
+  "latin": "desalachew mushrit mushraw"
+ },
+ "145": {
+  "duration": 180,
+  "latin": "Yihen Laderege Yemushra"
+ },
+ "146": {
+  "duration": 45.5,
+  "latin": "Ahadu Akal"
+ },
+ "147": {
+  "duration": 46.1,
+  "latin": "Yemanu Tehakfeni"
+ },
+ "148": {
+  "duration": 129.2,
+  "latin": "Ajibut Belilta"
+ },
+ "150": {
+  "duration": 30.9,
+  "latin": "Bekanazegelila Achru"
+ },
+ "151": {
+  "duration": 41,
+  "latin": "Ezrani Tenagera"
+ },
+ "152": {
+  "duration": 66.5,
+  "latin": "Yibela Ehteye"
+ },
+ "153": {
+  "duration": 305.8,
+  "latin": "Selase yibarkwachu"
+ },
+ "154": {
+  "duration": 150.7,
+  "latin": "Des yibelen amlak ale"
+ },
+ "155": {
+  "duration": 37,
+  "latin": "Keme tsege roman musheraye yeserg"
+ },
+ "156": {
+  "duration": 208.3,
+  "latin": "Bekibir Zufanu"
+ },
+ "157": {
+  "duration": 34.4,
+  "latin": "yasdestal yegna emnetachn"
+ },
+ "158": {
+  "duration": 61,
+  "latin": "Bekana Zegelila"
+ },
+ "159": {
+  "duration": 172.7,
+  "latin": "Yekanaw Desta"
+ },
+ "160": {
+  "duration": 135.4,
+  "latin": "Tiwedso Merat"
+ },
+ "161": {
+  "duration": 60.5,
+  "latin": "Bemidrawi Hiwot Yeserg"
+ },
+ "162": {
+  "duration": 51.1,
+  "latin": "Kahnat Tensu"
+ },
+ "163": {
+  "duration": 40.7,
+  "latin": "Dawit Yisebh"
+ },
+ "165": {
+  "duration": 45.2,
+  "latin": "Tseli"
+ },
+ "166": {
+  "duration": 225.8,
+  "latin": "Barek Lene"
+ },
+ "167": {
+  "duration": 52.2,
+  "latin": "Awdeamet Lebarko"
+ },
+ "168": {
+  "duration": 147,
+  "latin": "Meskeren Teba"
+ },
+ "177": {
+  "duration": 65.9,
+  "latin": "Emheso leherodse"
+ },
+ "178": {
+  "duration": 37.9,
+  "latin": "abiy nebye"
+ },
+ "179": {
+  "duration": 56.6,
+  "latin": "Yohannes Kibure Nebye"
+ },
+ "180": {
+  "duration": 85.9,
+  "latin": "Weanteni Histane Nebye"
+ },
+ "181": {
+  "duration": 47.6,
+  "latin": "bemenfes yehawre"
+ },
+ "182": {
+  "duration": 73,
+  "latin": "Weanteni Yohannese"
+ },
+ "183": {
+  "duration": 88.7,
+  "latin": "Yome nefske group"
+ },
+ "184": {
+  "duration": 42.3,
+  "latin": "Yohansni Halo Yatemk"
+ },
+ "185": {
+  "duration": 210.7,
+  "latin": "Yeawaj negariwkal"
+ },
+ "186": {
+  "duration": 255.4,
+  "latin": "Minsemah Yohannes find"
+ },
+ "187": {
+  "duration": 69.7,
+  "latin": "Bebzu ahgur yezork"
+ },
+ "188": {
+  "duration": 44.5,
+  "latin": "Habe tebebate yeyohanes"
+ },
+ "189": {
+  "duration": 40,
+  "latin": "Yohannes metmke melekot"
+ },
+ "190": {
+  "duration": 73.2,
+  "latin": "Metsat weleta"
+ },
+ "191": {
+  "duration": 142.3,
+  "latin": "Yohanesni yatemk"
+ },
+ "193": {
+  "duration": 39.3,
+  "latin": "Aman Beaman Yedebre Tabor"
+ },
+ "194": {
+  "duration": 40.5,
+  "latin": "Besime Ziake"
+ },
+ "195": {
+  "duration": 99.4,
+  "latin": "Ahade Leke"
+ },
+ "196": {
+  "duration": 47.5,
+  "latin": "Sebahuke Bedebre Tabor"
+ },
+ "197": {
+  "duration": 271.7,
+  "latin": "Tabor Abera"
+ },
+ "199": {
+  "duration": 40.5,
+  "latin": "Besime Ziake"
+ },
+ "200": {
+  "duration": 41.6,
+  "latin": "Bemeskelke Redane"
+ },
+ "201": {
+  "duration": 75.9,
+  "latin": "Meskel Birhane Lekulu Alem"
+ },
+ "202": {
+  "duration": 118.6,
+  "latin": "Meskel birhan kutr2"
+ },
+ "203": {
+  "duration": 49.1,
+  "latin": "Meskel Haile"
+ },
+ "204": {
+  "duration": 133.4,
+  "latin": "Seganesayne"
+ },
+ "205": {
+  "duration": 51.2,
+  "latin": "Zeetan Ansere"
+ },
+ "206": {
+  "duration": 40.9,
+  "latin": "Bewengelu Yamenachu MeskelBeal"
+ },
+ "207": {
+  "duration": 64.1,
+  "latin": "Yibelomu Eyesus"
+ },
+ "208": {
+  "duration": 82.2,
+  "latin": "Haylene Wesewenene"
+ },
+ "209": {
+  "duration": 52.2,
+  "latin": "Haberu Kale"
+ },
+ "210": {
+  "duration": 60.4,
+  "latin": "Yom Beale Meskelu"
+ },
+ "211": {
+  "duration": 133.5,
+  "latin": "Meskel Haylachin"
+ },
+ "212": {
+  "duration": 188.8,
+  "latin": "Desyibelen Elilbelu"
+ },
+ "213": {
+  "duration": 132.4,
+  "latin": "Ese Meskel"
+ },
+ "214": {
+  "duration": 155.6,
+  "latin": "Letse meskelu ensged"
+ },
+ "215": {
+  "duration": 183.4,
+  "latin": "Meskel Bezachin New"
+ },
+ "216": {
+  "duration": 50.7,
+  "latin": "Meskelke Yikunene Beza"
+ },
+ "217": {
+  "duration": 64.5,
+  "latin": "Kemetbarekene"
+ },
+ "218": {
+  "duration": 44.8,
+  "latin": "Riyu Ebeyu 2"
+ },
+ "219": {
+  "duration": 68,
+  "latin": "Yome Meskel"
+ },
+ "220": {
+  "duration": 80.8,
+  "latin": "Zintu Meskel"
+ },
+ "221": {
+  "duration": 69.5,
+  "latin": "Ente tehantset"
+ },
+ "222": {
+  "duration": 67.6,
+  "latin": "Meskeluse Lekirstos"
+ },
+ "223": {
+  "duration": 52.9,
+  "latin": "Meskel Abrha"
+ },
+ "224": {
+  "duration": 38.2,
+  "latin": "Ehe Bemeskelke"
+ },
+ "225": {
+  "duration": 37.1,
+  "latin": "Werido Emeskelu"
+ },
+ "226": {
+  "duration": 74.1,
+  "latin": "Yitkedes Simke"
+ },
+ "227": {
+  "duration": 32.6,
+  "latin": "Yomse leeliyaye"
+ },
+ "228": {
+  "duration": 45.8,
+  "latin": "Tiln"
+ },
+ "229": {
+  "duration": 32.8,
+  "latin": "Bemeskelu Webekalu"
+ },
+ "230": {
+  "duration": 122.6,
+  "latin": "Meskel Temerkuzen"
+ },
+ "231": {
+  "duration": 158,
+  "latin": "Alew Alew Mogese"
+ },
+ "232": {
+  "duration": 171.1,
+  "latin": "Habe Keranyo"
+ },
+ "233": {
+  "duration": 89.1,
+  "latin": "Meskel Abeba"
+ },
+ "234": {
+  "duration": 115.6,
+  "latin": "Ayehew Demera"
+ },
+ "236": {
+  "duration": 78.1,
+  "latin": "Leul Egziaber Meskel"
+ },
+ "237": {
+  "duration": 85.2,
+  "latin": "Haneswa"
+ },
+ "238": {
+  "duration": 45.3,
+  "latin": "Eleni Nigiste"
+ },
+ "240": {
+  "duration": 51.3,
+  "latin": "Selam Leki Arsema"
+ },
+ "241": {
+  "duration": 66.6,
+  "latin": "Arsema Kidist Wesemat"
+ },
+ "242": {
+  "duration": 48.6,
+  "latin": "Arsema Kidist"
+ },
+ "243": {
+  "duration": 48.3,
+  "latin": "Gize Erefta"
+ },
+ "244": {
+  "duration": 125.3,
+  "latin": "Riyu Ebeya"
+ },
+ "245": {
+  "duration": 59.4,
+  "latin": "Arsema Amaljin"
+ },
+ "246": {
+  "duration": 244.2,
+  "latin": "Sinu Semayt"
+ },
+ "247": {
+  "duration": 112.9,
+  "latin": "Tsebele Betki"
+ },
+ "248": {
+  "duration": 79,
+  "latin": "Tewelde Eyesus"
+ },
+ "249": {
+  "duration": 83.8,
+  "latin": "Yom Semayawi"
+ },
+ "250": {
+  "duration": 95.6,
+  "latin": "Bezakulu"
+ },
+ "251": {
+  "duration": 69.5,
+  "latin": "Mesa Kemeyibezo Alem"
+ },
+ "252": {
+  "duration": 52.2,
+  "latin": "Sibhat Leegizaber"
+ },
+ "253": {
+  "duration": 63,
+  "latin": "Bebetelhem Tewelde"
+ },
+ "254": {
+  "duration": 82,
+  "latin": "Bekokeb Mesu"
+ },
+ "255": {
+  "duration": 122.9,
+  "latin": "Begol Sekebe"
+ },
+ "256": {
+  "duration": 46.6,
+  "latin": "Amhawomu"
+ },
+ "257": {
+  "duration": 54.3,
+  "latin": "Begole Ensisa"
+ },
+ "258": {
+  "duration": 121.3,
+  "latin": "Emsemayat Werede"
+ },
+ "259": {
+  "duration": 76.6,
+  "latin": "Kedamihu Kal"
+ },
+ "260": {
+  "duration": 44.7,
+  "latin": "Zintu Kulu"
+ },
+ "261": {
+  "duration": 52.2,
+  "latin": "Ende Yoseph"
+ },
+ "262": {
+  "duration": 128.3,
+  "latin": "Yemsrach Des Yibelen"
+ },
+ "263": {
+  "duration": 146.1,
+  "latin": "Esey Esey Tewelde"
+ },
+ "264": {
+  "duration": 115.9,
+  "latin": "Anchi Anchi Betelhem"
+ },
+ "265": {
+  "duration": 206.7,
+  "latin": "seba segel metu"
+ },
+ "266": {
+  "duration": 453.1,
+  "latin": "Begol Begol"
+ },
+ "267": {
+  "duration": 206.7,
+  "latin": "Ahun Tegelese"
+ },
+ "268": {
+  "duration": 153.8,
+  "latin": "Sobe Semayne Yelidet"
+ },
+ "270": {
+  "duration": 43,
+  "latin": "Medanine"
+ },
+ "272": {
+  "duration": 40.9,
+  "latin": "Aman beaman menkere yeldet"
+ },
+ "273": {
+  "duration": 48.6,
+  "latin": "Weweldet"
+ },
+ "274": {
+  "duration": 65.1,
+  "latin": "Lezetewelde"
+ },
+ "275": {
+  "duration": 82,
+  "latin": "Bekokeb metsu yesgedu"
+ },
+ "276": {
+  "duration": 37.4,
+  "latin": "Esme Emzdra Dawit"
+ },
+ "277": {
+  "duration": 65,
+  "latin": "Yemsrach Tewelde Eseyesey"
+ },
+ "278": {
+  "duration": 83,
+  "latin": "Beberet Yetegnaw"
+ },
+ "279": {
+  "duration": 141.1,
+  "latin": "Sarkitelu Serdo"
+ },
+ "280": {
+  "duration": 39.4,
+  "latin": "Selam Leke 1"
+ },
+ "281": {
+  "duration": 38.4,
+  "latin": "Selam Leke 2"
+ },
+ "282": {
+  "duration": 45.9,
+  "latin": "Melake Selamne"
+ },
+ "283": {
+  "duration": 83.1,
+  "latin": "Riyu Ebeyu"
+ },
+ "284": {
+  "duration": 38.1,
+  "latin": "Mikael Amalden"
+ },
+ "285": {
+  "duration": 35.7,
+  "latin": "Mikael Like"
+ },
+ "286": {
+  "duration": 31,
+  "latin": "Beamsale Regbwerede"
+ },
+ "287": {
+  "duration": 41.3,
+  "latin": "Seale Wesely"
+ },
+ "288": {
+  "duration": 49.9,
+  "latin": "Keme Tibarekene"
+ },
+ "289": {
+  "duration": 37.5,
+  "latin": "Hamelmale Werke"
+ },
+ "290": {
+  "duration": 99.4,
+  "latin": "Mislemikael Wegebrel"
+ },
+ "291": {
+  "duration": 47.9,
+  "latin": "Nigreni"
+ },
+ "292": {
+  "duration": 60.6,
+  "latin": "Antenu Mikael 1"
+ },
+ "293": {
+  "duration": 46.1,
+  "latin": "Antenu Mikael 2"
+ },
+ "294": {
+  "duration": 41.5,
+  "latin": "Weetu mikael"
+ },
+ "295": {
+  "duration": 57.8,
+  "latin": "Ame Yiskelwo"
+ },
+ "296": {
+  "duration": 32.2,
+  "latin": "Seli Habeamlak"
+ },
+ "297": {
+  "duration": 73.1,
+  "latin": "Zeybe Wenebiye"
+ },
+ "298": {
+  "duration": 49.3,
+  "latin": "Kewamyane"
+ },
+ "299": {
+  "duration": 33.3,
+  "latin": "Meaza Senay"
+ },
+ "300": {
+  "duration": 54,
+  "latin": "Debruse Lekidus Mikael"
+ },
+ "301": {
+  "duration": 167.2,
+  "latin": "Bahranine Yibe"
+ },
+ "302": {
+  "duration": 172.9,
+  "latin": "Hayal Hayal"
+ },
+ "303": {
+  "duration": 170.8,
+  "latin": "Yiberal Bekinfu"
+ },
+ "304": {
+  "duration": 149,
+  "latin": "Amlake Israel"
+ },
+ "306": {
+  "duration": 231.3,
+  "latin": "Kidus Mikael"
+ },
+ "307": {
+  "duration": 53,
+  "latin": "Mikael Siyum"
+ },
+ "308": {
+  "duration": 33.8,
+  "latin": "Sefihu KInefiwo"
+ },
+ "309": {
+  "duration": 139.6,
+  "latin": "Elf Aelaf"
+ },
+ "310": {
+  "duration": 55.9,
+  "latin": "Tewekef Tselotne"
+ },
+ "311": {
+  "duration": 32,
+  "latin": "Bede Melaku"
+ },
+ "312": {
+  "duration": 39.9,
+  "latin": "Ekeb Mikael"
+ },
+ "313": {
+  "duration": 31.6,
+  "latin": "Newa Mikael"
+ },
+ "314": {
+  "duration": 44.4,
+  "latin": "Wetu LIkomu"
+ },
+ "315": {
+  "duration": 36.3,
+  "latin": "Mikael emsemayat"
+ },
+ "316": {
+  "duration": 103.6,
+  "latin": "Zeke weetu mikael"
+ },
+ "317": {
+  "duration": 227.1,
+  "latin": "Fetena Bigetmat"
+ },
+ "318": {
+  "duration": 155.4,
+  "latin": "Mikaele Hamelmale Werk"
+ },
+ "319": {
+  "duration": 127.2,
+  "latin": "O Mikael 2"
+ },
+ "320": {
+  "duration": 36.1,
+  "latin": "Aynu Zergbe"
+ },
+ "321": {
+  "duration": 160.2,
+  "latin": "Endeegzaber Yale"
+ },
+ "322": {
+  "duration": 212,
+  "latin": "Yewededegn Geta"
+ },
+ "323": {
+  "duration": 206.4,
+  "latin": "Nu Beegzaber"
+ },
+ "324": {
+  "duration": 190.2,
+  "latin": "Elel Belu"
+ },
+ "325": {
+  "duration": 177.8,
+  "latin": "Sewoch Desyibelen"
+ },
+ "326": {
+  "duration": 237.3,
+  "latin": "Adergehlgnalna"
+ },
+ "327": {
+  "duration": 151.7,
+  "latin": "Ewnetegnaw Selam"
+ },
+ "328": {
+  "duration": 282.8,
+  "latin": "Tamaldenalch"
+ },
+ "329": {
+  "duration": 253.5,
+  "latin": "Egzaberhoy Erdagn"
+ },
+ "331": {
+  "duration": 83.6,
+  "latin": "Kedingel Tewwldo"
+ },
+ "332": {
+  "duration": 207.3,
+  "latin": "Waka Yiti"
+ },
+ "333": {
+  "duration": 171.1,
+  "latin": "Habe Keranyo"
+ },
+ "334": {
+  "duration": 188.9,
+  "latin": "Betekirstiyane Bayretibebat"
+ },
+ "335": {
+  "duration": 339.6,
+  "latin": "Yehayalan Hayal"
+ },
+ "336": {
+  "duration": 155.9,
+  "latin": "Aman Beaman"
+ },
+ "337": {
+  "duration": 251.2,
+  "latin": "Nisebo Lesilase"
+ },
+ "339": {
+  "duration": 150.7,
+  "latin": "Des yibelen amlak ale"
+ },
+ "341": {
+  "duration": 297,
+  "latin": "Kekirstos Fikir"
+ },
+ "343": {
+  "duration": 69.5,
+  "latin": "Emne Emne Ni"
+ },
+ "344": {
+  "duration": 71,
+  "latin": "Rihabe Wesima"
+ },
+ "345": {
+  "duration": 41.9,
+  "latin": "Tefeseme Mahlete Tsege 2"
+ },
+ "346": {
+  "duration": 194.5,
+  "latin": "Des Yibelsh"
+ },
+ "347": {
+  "duration": 54.9,
+  "latin": "Maryamsine Teklesige"
+ },
+ "348": {
+  "duration": 65.9,
+  "latin": "Meazahomu Lekidusan"
+ },
+ "349": {
+  "duration": 45.3,
+  "latin": "Meaza Afewat"
+ },
+ "350": {
+  "duration": 99.6,
+  "latin": "Eskemazenu"
+ },
+ "352": {
+  "duration": 59.6,
+  "latin": "Beki Yitfeshu"
+ },
+ "353": {
+  "duration": 55.1,
+  "latin": "Solomon Yibela"
+ },
+ "354": {
+  "duration": 41.4,
+  "latin": "Nigste Semayatwemider"
+ },
+ "355": {
+  "duration": 47.1,
+  "latin": "Kibebegera Werke 1"
+ },
+ "356": {
+  "duration": 41.3,
+  "latin": "Kibebe Gera Werke 2"
+ },
+ "357": {
+  "duration": 73.2,
+  "latin": "Enzetakfiyo 1"
+ },
+ "358": {
+  "duration": 48.5,
+  "latin": "Enzetakfiyo 2"
+ },
+ "359": {
+  "duration": 96.4,
+  "latin": "Mire Begeboki"
+ },
+ "360": {
+  "duration": 30.4,
+  "latin": "Keme Tsige Roman"
+ },
+ "361": {
+  "duration": 220.2,
+  "latin": "Tihtnash Girum"
+ },
+ "362": {
+  "duration": 54.9,
+  "latin": "Tefeseme Mahlete Tsege"
+ },
+ "363": {
+  "duration": 112.2,
+  "latin": "Eyakem Wehana"
+ },
+ "364": {
+  "duration": 65.9,
+  "latin": "Yiwedswa"
+ },
+ "365": {
+  "duration": 75,
+  "latin": "Gebrel Mesa"
+ },
+ "366": {
+  "duration": 86.1,
+  "latin": "Kinfu Selela"
+ },
+ "367": {
+  "duration": 120.7,
+  "latin": "O Dengile"
+ },
+ "368": {
+  "duration": 64.6,
+  "latin": "Mahdere Melekot"
+ },
+ "369": {
+  "duration": 61.9,
+  "latin": "Yekidan Silat"
+ },
+ "370": {
+  "duration": 84.7,
+  "latin": "Besa Senay"
+ },
+ "371": {
+  "duration": 81.8,
+  "latin": "Maryam Teabi"
+ },
+ "372": {
+  "duration": 47.8,
+  "latin": "Maryam Fidel"
+ },
+ "373": {
+  "duration": 48.1,
+  "latin": "Dengil Amaljin"
+ },
+ "374": {
+  "duration": 54.4,
+  "latin": "Liben Anesasto"
+ },
+ "375": {
+  "duration": 51.8,
+  "latin": "Mesenkohu Ledawite"
+ },
+ "376": {
+  "duration": 132.7,
+  "latin": "Maryam Niset"
+ },
+ "377": {
+  "duration": 62.2,
+  "latin": "Emebetach Maryame"
+ },
+ "378": {
+  "duration": 46.3,
+  "latin": "Kedemena Betach"
+ },
+ "379": {
+  "duration": 108.7,
+  "latin": "O Rerite Hilina"
+ },
+ "380": {
+  "duration": 63.6,
+  "latin": "Misrake Misrakat"
+ },
+ "381": {
+  "duration": 162.1,
+  "latin": "Mehareni Dingel"
+ },
+ "383": {
+  "duration": 99.4,
+  "latin": "Mislemikael Wegebrel"
+ },
+ "384": {
+  "duration": 96.3,
+  "latin": "Tsilate Zemuse Silat group"
+ },
+ "385": {
+  "duration": 98,
+  "latin": "Seali Lene 2"
+ },
+ "386": {
+  "duration": 56.1,
+  "latin": "Meserete Hiwot"
+ },
+ "387": {
+  "duration": 40,
+  "latin": "Anchiw Nesh Tesfaw"
+ },
+ "388": {
+  "duration": 69.5,
+  "latin": "Emne Emne Ni"
+ },
+ "389": {
+  "duration": 162.7,
+  "latin": "Kinfe Regbe"
+ },
+ "390": {
+  "duration": 53.7,
+  "latin": "Wemetewa"
+ },
+ "391": {
+  "duration": 52.6,
+  "latin": "Wetekewm Nigist"
+ },
+ "392": {
+  "duration": 47.8,
+  "latin": "Tsilat Zemuse"
+ },
+ "393": {
+  "duration": 41.9,
+  "latin": "Barkin Barkin"
+ },
+ "394": {
+  "duration": 90.6,
+  "latin": "Egztne"
+ },
+ "395": {
+  "duration": 48.5,
+  "latin": "Maryame Maryame"
+ },
+ "396": {
+  "duration": 55.1,
+  "latin": "Solomon Yibela"
+ },
+ "397": {
+  "duration": 99.3,
+  "latin": "Maryame Simiki Tume"
+ },
+ "398": {
+  "duration": 122,
+  "latin": "Yeamlak chernetu"
+ },
+ "399": {
+  "duration": 153.9,
+  "latin": "Kibrekidusan Yiti"
+ },
+ "400": {
+  "duration": 178.1,
+  "latin": "Bemin Bemin"
+ },
+ "401": {
+  "duration": 301.6,
+  "latin": "Sealilene Kidist"
+ },
+ "402": {
+  "duration": 194.5,
+  "latin": "Des Yibelsh"
+ },
+ "403": {
+  "duration": 360.2,
+  "latin": "Kidane Mihret"
+ },
+ "404": {
+  "duration": 203.5,
+  "latin": "Des Yibelen Betam"
+ },
+ "405": {
+  "duration": 234.1,
+  "latin": "Tenagera Ezzra"
+ },
+ "406": {
+  "duration": 339.4,
+  "latin": "Beselam Ni"
+ },
+ "407": {
+  "duration": 227.6,
+  "latin": "Melakt Yiblwa"
+ },
+ "412": {
+  "duration": 32.4,
+  "latin": "Aelafe Melakt"
+ },
+ "413": {
+  "duration": 27,
+  "latin": "Tsekawe Yiwyz"
+ },
+ "414": {
+  "duration": 30.4,
+  "latin": "Keme Tsige Roman"
+ },
+ "415": {
+  "duration": 220.2,
+  "latin": "Tihtnash Girum"
+ },
+ "416": {
+  "duration": 57.5,
+  "latin": "Aemera Zekaryas"
+ },
+ "417": {
+  "duration": 62.1,
+  "latin": "Nisitenisuan"
+ },
+ "418": {
+  "duration": 67.5,
+  "latin": "Enzezelfe Tinber"
+ },
+ "419": {
+  "duration": 71.5,
+  "latin": "Leul Semra"
+ },
+ "420": {
+  "duration": 49.1,
+  "latin": "Mesobe Werke"
+ },
+ "421": {
+  "duration": 112,
+  "latin": "Menkre Girma"
+ },
+ "422": {
+  "duration": 64.3,
+  "latin": "Antiwetu"
+ },
+ "423": {
+  "duration": 58.5,
+  "latin": "Bemidrawi Hiwot"
+ },
+ "424": {
+  "duration": 42.8,
+  "latin": "Entebemider"
+ },
+ "425": {
+  "duration": 53.5,
+  "latin": "Sobese Kidanki"
+ },
+ "426": {
+  "duration": 451.1,
+  "latin": "Esebeh TSegaki"
+ },
+ "427": {
+  "duration": 49.4,
+  "latin": "Bemenu"
+ }
+}

@@ -1,173 +1,193 @@
-// App.js
-// ─────────────────────────────────────────────────────────────
-// Fix: AudioManager is mounted here at the root, outside the
-// navigator, so it is NEVER unmounted. This means:
-//  • Music keeps playing while you browse any tab.
-//  • Opening PlayerScreen from MiniPlayer always finds live audio.
-//  • MiniPlayer next-button works even when PlayerScreen is closed.
-// ─────────────────────────────────────────────────────────────
 import './i18n';
 
-import React, { useEffect, useState } from 'react';
-import { View, ActivityIndicator, StyleSheet, Text } from 'react-native';
+import React, { useCallback, useEffect, useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
+import * as SplashScreen from 'expo-splash-screen';
+import * as SystemUI from 'expo-system-ui';
 import {
-  NavigationContainer,
+  DarkTheme,
   DefaultTheme,
-  DarkTheme as NavigationDarkTheme,
+  NavigationContainer,
+  createNavigationContainerRef,
 } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { createStackNavigator } from '@react-navigation/stack';
-import { Home, Search, Library, User } from 'lucide-react-native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useTranslation } from 'react-i18next';
 
-import { useThemeStore }   from './store/useThemeStore';
-import { usePlayerStore }  from './store/usePlayerStore';
-import { initDatabase, seedDatabase } from './data/database';
-import { seedData }        from './data/seedData';
+import { useLibraryStore } from './store/useLibraryStore';
+import { usePlayerStore } from './store/usePlayerStore';
+import { useSettingsStore } from './store/useSettingsStore';
+import { TAB_BAR_HEIGHT, useTheme } from './theme';
 
-import HomeScreen       from './screens/HomeScreen';
-import SearchScreen     from './screens/SearchScreen';
-import CategoryScreen   from './screens/CategoryScreen';
-import SongListScreen   from './screens/SongListScreen';
-import PlayerScreen     from './screens/PlayerScreen';
-import LibraryScreen    from './screens/LibraryScreen';
-import ProfileScreen    from './screens/ProfileScreen';
-import QueueScreen      from './screens/QueueScreen';
-import MiniPlayer       from './components/MiniPlayer';
+import ErrorBoundary from './components/ErrorBoundary';
+import MiniPlayer from './components/MiniPlayer';
+import PlaylistModal from './components/PlaylistModal';
+import SongMenu from './components/SongMenu';
+import Toast from './components/Toast';
+import { Home, Library, Search, User } from './components/icons';
+
+import CategoryScreen from './screens/CategoryScreen';
+import HomeScreen from './screens/HomeScreen';
+import LibraryScreen from './screens/LibraryScreen';
 import LikedSongsScreen from './screens/LikedSongsScreen';
-import AudioManager     from './components/AudioManager';   // ← NEW
+import LyricsScreen from './screens/LyricsScreen';
+import PlayerScreen from './screens/PlayerScreen';
+import PlaylistScreen from './screens/PlaylistScreen';
+import ProfileScreen from './screens/ProfileScreen';
+import QueueScreen from './screens/QueueScreen';
+import SearchScreen from './screens/SearchScreen';
+import SongListScreen from './screens/SongListScreen';
 
-const Tab   = createBottomTabNavigator();
-const Stack = createStackNavigator();
+SplashScreen.preventAutoHideAsync().catch(() => {});
 
-function TabNavigator() {
-  const { isDark, colors } = useThemeStore();
-  const theme = isDark ? colors.dark : colors.light;
+const Tab = createBottomTabNavigator();
+const Stack = createNativeStackNavigator();
+const navigationRef = createNavigationContainerRef();
+
+const TABS = [
+  { name: 'Home', component: HomeScreen, icon: Home, label: 'navig.home' },
+  { name: 'Search', component: SearchScreen, icon: Search, label: 'navig.search' },
+  { name: 'Library', component: LibraryScreen, icon: Library, label: 'navig.library' },
+  { name: 'Profile', component: ProfileScreen, icon: User, label: 'navig.profile' },
+];
+const TAB_NAMES = TABS.map((tab) => tab.name);
+
+function Tabs() {
+  const theme = useTheme();
+  const insets = useSafeAreaInsets();
+  const { t } = useTranslation();
 
   return (
-    <>
-      <Tab.Navigator
-        screenOptions={({ route }) => ({
-          headerShown: false,
-          tabBarStyle: {
-            backgroundColor: theme.card,
-            borderTopWidth:  0,
-            height:          70,
-            paddingBottom:   12,
-            elevation:       0,
-            shadowOpacity:   0,
-          },
-          tabBarActiveTintColor:   colors.primary,
-          tabBarInactiveTintColor: theme.subText,
-          tabBarIcon: ({ color, size }) => {
-            if (route.name === 'Home')    return <Home    color={color} size={size} />;
-            if (route.name === 'Search')  return <Search  color={color} size={size} />;
-            if (route.name === 'Library') return <Library color={color} size={size} />;
-            if (route.name === 'Profile') return <User    color={color} size={size} />;
-          },
-        })}
-      >
-        <Tab.Screen name="Home"    component={HomeScreen}    />
-        <Tab.Screen name="Search"  component={SearchScreen}  />
-        <Tab.Screen name="Library" component={LibraryScreen} />
-        <Tab.Screen name="Profile" component={ProfileScreen} />
-      </Tab.Navigator>
-      <MiniPlayer />
-    </>
+    <Tab.Navigator
+      screenOptions={{
+        headerShown: false,
+        tabBarHideOnKeyboard: true,
+        tabBarActiveTintColor: theme.accent,
+        tabBarInactiveTintColor: theme.subText,
+        tabBarLabelStyle: { fontSize: 11, fontWeight: '600' },
+        tabBarStyle: {
+          backgroundColor: theme.card,
+          borderTopWidth: 0,
+          elevation: 0,
+          height: TAB_BAR_HEIGHT + insets.bottom,
+          paddingTop: 8,
+          paddingBottom: insets.bottom + 4,
+        },
+      }}
+    >
+      {TABS.map(({ name, component, icon: Icon, label }) => (
+        <Tab.Screen
+          key={name}
+          name={name}
+          component={component}
+          options={{
+            title: t(label),
+            tabBarIcon: ({ color, size }) => <Icon color={color} size={size} />,
+          }}
+        />
+      ))}
+    </Tab.Navigator>
   );
 }
 
-export default function App() {
-  const { isDark, colors } = useThemeStore();
-  const { initStore }      = usePlayerStore();
-  const [dbReady,     setDbReady]     = useState(false);
-  const [setupError,  setSetupError]  = useState(null);
+function Root() {
+  const theme = useTheme();
+  const insets = useSafeAreaInsets();
+  const [routeName, setRouteName] = useState('Home');
 
-  useEffect(() => {
-    const setup = async () => {
-      try {
-        await initDatabase();
-        await seedDatabase(seedData);
-        await initStore();
-      } catch (e) {
-        console.error('DB init error:', e);
-        setSetupError(e.message || 'Failed to initialize database');
-      } finally {
-        setDbReady(true);
-      }
-    };
-    setup();
+  const onNavigate = useCallback(() => {
+    setRouteName(navigationRef.getCurrentRoute()?.name ?? 'Home');
   }, []);
 
-  if (!dbReady) {
-    return (
-      <View style={styles.loading}>
-        <ActivityIndicator size="large" color="#1DB954" />
-      </View>
-    );
-  }
+  useEffect(() => {
+    // Keeps the window behind the app the same colour, so rotating or opening the
+    // keyboard never flashes white in dark mode.
+    SystemUI.setBackgroundColorAsync(theme.background).catch(() => {});
+  }, [theme.background]);
 
-  if (setupError) {
-    return (
-      <View style={styles.loading}>
-        <Text style={styles.errorText}>Failed to load database.</Text>
-        <Text style={styles.errorSub}>{setupError}</Text>
-      </View>
-    );
-  }
-
-  const CustomLightTheme = {
-    ...DefaultTheme,
-    colors: {
-      ...DefaultTheme.colors,
-      background: colors.light.background,
-      card:       colors.light.card,
-      text:       colors.light.text,
-    },
+  const base = theme.isDark ? DarkTheme : DefaultTheme;
+  const navigationTheme = {
+    ...base,
+    colors: { ...base.colors, background: theme.background, card: theme.card, text: theme.text },
   };
+  const tabBarSpace = TAB_NAMES.includes(routeName) ? TAB_BAR_HEIGHT : 0;
 
   return (
-    <>
-      {/* ── AudioManager lives OUTSIDE the navigator so it never
-           unmounts, keeping audio alive across all screens. ── */}
-      <AudioManager />
-
-      <NavigationContainer theme={isDark ? NavigationDarkTheme : CustomLightTheme}>
-        <StatusBar style={isDark ? 'light' : 'dark'} />
+    <View style={[styles.fill, { backgroundColor: theme.background }]}>
+      <StatusBar style={theme.isDark ? 'light' : 'dark'} />
+      <NavigationContainer
+        ref={navigationRef}
+        theme={navigationTheme}
+        onReady={() => {
+          onNavigate();
+          SplashScreen.hideAsync().catch(() => {});
+        }}
+        onStateChange={onNavigate}
+      >
         <Stack.Navigator screenOptions={{ headerShown: false }}>
-          <Stack.Screen name="Main"      component={TabNavigator} />
-          <Stack.Screen name="Category"  component={CategoryScreen} />
-          <Stack.Screen name="SongList"  component={SongListScreen} />
+          <Stack.Screen name="Main" component={Tabs} />
+          <Stack.Screen name="Category" component={CategoryScreen} />
+          <Stack.Screen name="SongList" component={SongListScreen} />
+          <Stack.Screen name="Playlist" component={PlaylistScreen} />
+          <Stack.Screen name="LikedSongs" component={LikedSongsScreen} />
+          <Stack.Screen name="Lyrics" component={LyricsScreen} />
           <Stack.Screen
             name="Player"
             component={PlayerScreen}
-            options={{ presentation: 'modal', gestureEnabled: true }}
+            options={{ animation: 'slide_from_bottom', gestureDirection: 'vertical' }}
           />
-          <Stack.Screen name="Queue"      component={QueueScreen} />
-          <Stack.Screen name="LikedSongs" component={LikedSongsScreen} />
+          <Stack.Screen name="Queue" component={QueueScreen} options={{ animation: 'slide_from_bottom' }} />
         </Stack.Navigator>
       </NavigationContainer>
-    </>
+
+      {routeName !== 'Player' && (
+        <MiniPlayer
+          bottom={insets.bottom + tabBarSpace + 8}
+          onOpen={() => navigationRef.navigate('Player')}
+        />
+      )}
+      <SongMenu />
+      <PlaylistModal />
+      <Toast />
+    </View>
   );
 }
 
-const styles = StyleSheet.create({
-  loading: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems:     'center',
-    backgroundColor: '#121212',
-  },
-  errorText: {
-    color:      '#fff',
-    fontSize:   18,
-    fontWeight: 'bold',
-    marginBottom: 10,
-  },
-  errorSub: {
-    color:            '#B3B3B3',
-    fontSize:         13,
-    textAlign:        'center',
-    paddingHorizontal: 30,
-  },
-});
+/** True once everything saved on the phone has been read. */
+function useStoresReady() {
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const hydrated = (store) =>
+      new Promise((resolve) => {
+        if (store.persist.hasHydrated()) resolve();
+        else store.persist.onFinishHydration(resolve);
+      });
+    const load = Promise.all([useSettingsStore, useLibraryStore, usePlayerStore].map(hydrated))
+      .then(() => useLibraryStore.getState().importLegacyData());
+    // Never keep people on the splash screen because of unreadable storage.
+    const timeout = new Promise((resolve) => setTimeout(resolve, 3000));
+    Promise.race([load, timeout])
+      .catch((error) => console.warn('Saved data could not be read', error))
+      .finally(() => setReady(true));
+  }, []);
+
+  return ready;
+}
+
+export default function App() {
+  const ready = useStoresReady();
+  if (!ready) return null; // the splash screen is still showing
+
+  return (
+    <ErrorBoundary>
+      <SafeAreaProvider>
+        <Root />
+      </SafeAreaProvider>
+    </ErrorBoundary>
+  );
+}
+
+const styles = StyleSheet.create({ fill: { flex: 1 } });

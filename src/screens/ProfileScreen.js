@@ -1,53 +1,44 @@
-import React, { useState, useEffect } from 'react';
-import {
-  View, Text, StyleSheet, Switch, ScrollView, Image,
-} from 'react-native';
-import { User, Moon, Sun, Music, Heart, Folder } from 'lucide-react-native';
-import { useThemeStore } from '../store/useThemeStore';
-import { getTotalSongCount, getAllCategories } from '../data/database';
+import React from 'react';
+import { Image, Linking, ScrollView, StyleSheet, Switch, Text, TouchableOpacity, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Folder, Heart, Languages, Moon, Music, Sun } from '../components/icons';
+import { allSongs, categories } from '../data/catalog';
+import { useBottomSpace } from '../hooks/useBottomSpace';
+import { useSettingsStore } from '../store/useSettingsStore';
+import { colors, useTheme } from '../theme';
+import appConfig from '../../app.json';
 
-const defaultLogo = require('../../assets/icon22.png');
+const logo = require('../../assets/logo.png');
+
+const email = (address) => Linking.openURL(`mailto:${address}`).catch(() => {});
 
 export default function ProfileScreen() {
-  const { isDark, toggleTheme, colors } = useThemeStore();
-  const theme = isDark ? colors.dark : colors.light;
-  const [totalSongs, setTotalSongs] = useState(0);
-  const [totalCategories, setTotalCategories] = useState(0);
-  const { t, i18n } = useTranslation();
-  // Destructuring i18n causes the component to re-render whenever
-  // the language changes — without this, t() calls stay stale.
+  const theme = useTheme();
+  const { t } = useTranslation();
+  const insets = useSafeAreaInsets();
+  const bottomSpace = useBottomSpace({ inTabs: true });
+  const { toggleTheme, setLanguage } = useSettingsStore.getState();
+  const language = useSettingsStore((s) => s.language);
 
-  useEffect(() => {
-    const load = async () => {
-      try {
-        const [count, cats] = await Promise.all([
-          getTotalSongCount(),
-          getAllCategories(),
-        ]);
-        setTotalSongs(count);
-        setTotalCategories(cats.length);
-      } catch (e) {
-        console.error('ProfileScreen load error:', e);
-      }
-    };
-    load();
-  }, []);
+  const credits = [
+    { label: t('application'), value: t('app_name') },
+    { label: t('version'), value: appConfig.expo.version },
+    { label: t('developed_by'), value: t('creator') },
+    { label: t('contact_us'), address: t('contact_email') },
+    { label: t('content_reviewed_by'), value: t('reviewer_name') },
+    { label: t('fss_contact'), address: t('fss_contact_email') },
+  ];
 
   return (
     <ScrollView
-      style={[styles.container, { backgroundColor: theme.background }]}
+      style={{ flex: 1, backgroundColor: theme.background }}
+      contentContainerStyle={{ paddingBottom: bottomSpace }}
       showsVerticalScrollIndicator={false}
     >
       {/* ── Header / Logo ── */}
-      <View style={[styles.header, { backgroundColor: colors.primary + '18' }]}>
-        <View style={styles.avatarCircle}>
-          {defaultLogo ? (
-            <Image source={defaultLogo} style={styles.avatarImage} resizeMode="cover" />
-          ) : (
-            <User color={colors.primary} size={50} />
-          )}
-        </View>
+      <View style={[styles.header, { backgroundColor: `${colors.primary}18`, paddingTop: insets.top + 16 }]}>
+        <Image source={logo} style={styles.logo} />
         <Text style={[styles.appName,   { color: theme.text }]}>{t('app_name')}</Text>
         <Text style={[styles.appSlogan, { color: theme.subText }]}>{t('app_subtitle')}</Text>
       </View>
@@ -55,17 +46,17 @@ export default function ProfileScreen() {
       {/* ── Stats ── */}
       <View style={styles.statsContainer}>
         <View style={[styles.statCard, { backgroundColor: theme.card }]}>
-          <Music color={colors.primary} size={22} />
-          <Text style={[styles.statNumber, { color: theme.text }]}>{totalSongs}</Text>
+          <Music color={theme.accent} size={22} />
+          <Text style={[styles.statNumber, { color: theme.text }]}>{allSongs.length}</Text>
           <Text style={[styles.statLabel, { color: theme.subText }]}>{t('songs')}</Text>
         </View>
         <View style={[styles.statCard, { backgroundColor: theme.card }]}>
-          <Folder color={colors.primary} size={22} />
-          <Text style={[styles.statNumber, { color: theme.text }]}>{totalCategories}</Text>
+          <Folder color={theme.accent} size={22} />
+          <Text style={[styles.statNumber, { color: theme.text }]}>{categories.length}</Text>
           <Text style={[styles.statLabel, { color: theme.subText }]}>{t('categories')}</Text>
         </View>
         <View style={[styles.statCard, { backgroundColor: theme.card }]}>
-          <Heart color={colors.primary} size={22} />
+          <Heart color={theme.accent} size={22} />
           <Text style={[styles.statNumber, { color: theme.text }]}>100%</Text>
           <Text style={[styles.statLabel, { color: theme.subText }]}>{t('offline')}</Text>
         </View>
@@ -73,15 +64,15 @@ export default function ProfileScreen() {
 
       {/* ── Settings ── */}
       <View style={styles.section}>
-        <Text style={[styles.sectionLabel, { color: theme.subText }]}>Settings</Text>
+        <Text style={[styles.sectionLabel, { color: theme.subText }]}>{t('settings')}</Text>
         <View style={[styles.card, { backgroundColor: theme.card }]}>
           <View style={styles.row}>
             <View style={styles.rowLeft}>
-              {isDark ? <Moon color={theme.text} size={20} /> : <Sun color={theme.text} size={20} />}
+              {theme.isDark ? <Moon color={theme.text} size={20} /> : <Sun color={theme.text} size={20} />}
               <Text style={[styles.rowText, { color: theme.text }]}>{t('dark_mode')}</Text>
             </View>
             <Switch
-              value={isDark}
+              value={theme.isDark}
               onValueChange={toggleTheme}
               trackColor={{ false: '#767577', true: colors.primary }}
               thumbColor="#fff"
@@ -90,11 +81,31 @@ export default function ProfileScreen() {
           <View style={[styles.separator, { backgroundColor: theme.border }]} />
           <View style={styles.row}>
             <View style={styles.rowLeft}>
+              <Languages color={theme.text} size={20} />
+              <Text style={[styles.rowText, { color: theme.text }]}>{t('language')}</Text>
+            </View>
+            <View style={styles.languages}>
+              {[['en', 'English'], ['am', 'አማርኛ']].map(([code, label]) => (
+                <TouchableOpacity
+                  key={code}
+                  onPress={() => setLanguage(code)}
+                  style={[styles.activePill, language === code && { backgroundColor: `${colors.primary}22` }]}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: language === code }}
+                >
+                  <Text style={[styles.activePillText, { color: language === code ? theme.accent : theme.subText }]}>{label}</Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+          </View>
+          <View style={[styles.separator, { backgroundColor: theme.border }]} />
+          <View style={styles.row}>
+            <View style={styles.rowLeft}>
               <Music color={theme.text} size={20} />
               <Text style={[styles.rowText, { color: theme.text }]}>{t('offline_app')}</Text>
             </View>
-            <View style={[styles.activePill, { backgroundColor: colors.primary + '22' }]}>
-              <Text style={[styles.activePillText, { color: colors.primary }]}>{t('status_active')}</Text>
+            <View style={[styles.activePill, { backgroundColor: `${colors.primary}22` }]}>
+              <Text style={[styles.activePillText, { color: theme.accent }]}>{t('status_active')}</Text>
             </View>
           </View>
           <View style={[styles.separator, { backgroundColor: theme.border }]} />
@@ -103,7 +114,7 @@ export default function ProfileScreen() {
               <Folder color={theme.text} size={20} />
               <Text style={[styles.rowText, { color: theme.text }]}>{t('total_hyms')}</Text>
             </View>
-            <Text style={[styles.rowValue, { color: theme.subText }]}>{totalSongs} {t('songs')}</Text>
+            <Text style={[styles.rowValue, { color: theme.subText }]}>{allSongs.length} {t('songs')}</Text>
           </View>
         </View>
       </View>
@@ -113,9 +124,9 @@ export default function ProfileScreen() {
         <Text style={[styles.sectionLabel, { color: theme.subText }]}>{t('about_section')}</Text>
 
         {/* ── Mission / Jubilee card — sits at the TOP of About ── */}
-        <View style={[styles.missionCard, { backgroundColor: colors.primary + '14', borderColor: colors.primary + '44' }]}>
+        <View style={[styles.missionCard, { backgroundColor: `${colors.primary}14`, borderColor: `${colors.primary}44` }]}>
           {/* Gold jubilee badge */}
-          <View style={[styles.jubileeBadge, { backgroundColor: '#C9A84C' }]}>
+          <View style={[styles.jubileeBadge, { backgroundColor: colors.gold }]}>
             <Text style={styles.jubileeBadgeText}>🎉 {t('jubilee_badge')}</Text>
           </View>
 
@@ -127,60 +138,46 @@ export default function ProfileScreen() {
 
         {/* App info card */}
         <View style={[styles.card, { backgroundColor: theme.card, marginTop: 14 }]}>
-          <View style={styles.creditRow}>
-            <Text style={[styles.creditLabel, { color: theme.subText }]}>Application</Text>
-            <Text style={[styles.creditValue, { color: theme.text }]}>{t('app_name')}</Text>
-          </View>
-          <View style={[styles.separator, { backgroundColor: theme.border }]} />
-          <View style={styles.creditRow}>
-            <Text style={[styles.creditLabel, { color: theme.subText }]}>Version</Text>
-            <Text style={[styles.creditValue, { color: theme.text }]}>1.0.0</Text>
-          </View>
-          <View style={[styles.separator, { backgroundColor: theme.border }]} />
-          <View style={styles.creditRow}>
-            <Text style={[styles.creditLabel, { color: theme.subText }]}>Developed by</Text>
-            <Text style={[styles.creditValue, { color: theme.text }]}>{t('creator')}</Text>
-          </View>
-          <View style={[styles.separator, { backgroundColor: theme.border }]} />
-          <View style={styles.creditRow}>
-            <Text style={[styles.creditLabel, { color: theme.subText }]}>Contact</Text>
-            <Text style={[styles.emailText, { color: colors.primary }]}>{t('contact_email')}</Text>
-          </View>
-          <View style={[styles.separator, { backgroundColor: theme.border }]} />
-          <View style={styles.creditRow}>
-            <Text style={[styles.creditLabel, { color: theme.subText }]}>Content reviewed by</Text>
-            <Text style={[styles.creditValue, { color: theme.text }]}>{t('reviewer_name')}</Text>
-          </View>
-          <View style={[styles.separator, { backgroundColor: theme.border }]} />
-          <View style={styles.creditRow}>
-            <Text style={[styles.creditLabel, { color: theme.subText }]}>Fenote Selam Contact</Text>
-            <Text style={[styles.emailText, { color: colors.primary }]}>{t('fss_contact_email')}</Text>
-          </View>
+          {credits.map(({ label, value, address }, index) => (
+            <View key={label}>
+              {index > 0 && <View style={[styles.separator, { backgroundColor: theme.border }]} />}
+              <View style={styles.creditRow}>
+                <Text style={[styles.creditLabel, { color: theme.subText }]}>{label}</Text>
+                {address ? (
+                  <Text
+                    style={[styles.emailText, { color: theme.accent }]}
+                    accessibilityRole="link"
+                    onPress={() => email(address)}
+                  >
+                    {address}
+                  </Text>
+                ) : (
+                  <Text style={[styles.creditValue, { color: theme.text }]}>{value}</Text>
+                )}
+              </View>
+            </View>
+          ))}
         </View>
 
         {/* Copyright footer */}
         <Text style={[styles.copyright, { color: theme.subText }]}>
-          © {new Date().getFullYear()} Finoteselam Sunday School. All rights reserved.
+          © {new Date().getFullYear()} {t('app_name')}. {t('all_rights')}
         </Text>
       </View>
 
-      <View style={{ height: 100 }} />
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1 },
-
-  header:       { alignItems: 'center', paddingTop: 56, paddingBottom: 28, paddingHorizontal: 20 },
-  avatarCircle: { width: 100, height: 100, justifyContent: 'center', alignItems: 'center', marginBottom: 14 },
-  avatarImage:  { width: 70, height: 70 },
+  header:       { alignItems: 'center', paddingBottom: 28, paddingHorizontal: 20 },
+  logo:         { width: 78, height: 78, borderRadius: 14, marginBottom: 14 },
   appName:      { fontSize: 20, fontWeight: '800', textAlign: 'center', letterSpacing: 0.3 },
   appSlogan:    { fontSize: 13, marginTop: 4, textAlign: 'center' },
 
   statsContainer: {
     flexDirection: 'row', justifyContent: 'space-around',
-    paddingHorizontal: 20, marginTop: 8, marginBottom: 24, gap: 10,
+    paddingHorizontal: 20, marginTop: 14, marginBottom: 24, gap: 10,
   },
   statCard:   { flex: 1, alignItems: 'center', padding: 14, borderRadius: 14, gap: 4 },
   statNumber: { fontSize: 22, fontWeight: 'bold', marginTop: 6 },
@@ -213,10 +210,6 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     letterSpacing: 0.5,
   },
-  missionCross: {
-    fontSize: 30,
-    marginBottom: 12,
-  },
   missionText: {
     fontSize: 13,
     lineHeight: 22,
@@ -232,6 +225,7 @@ const styles = StyleSheet.create({
   separator:    { height: StyleSheet.hairlineWidth },
 
   activePill:     { paddingHorizontal: 10, paddingVertical: 4, borderRadius: 20 },
+  languages:      { flexDirection: 'row', gap: 4 },
   activePillText: { fontSize: 12, fontWeight: '600' },
 
   creditRow:   { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', paddingVertical: 14, gap: 12 },
