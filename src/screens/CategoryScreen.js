@@ -3,8 +3,10 @@ import { FlatList, ImageBackground, StyleSheet, Text, View, useWindowDimensions 
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
 import EmptyState from '../components/EmptyState';
+import ScreenBackground from '../components/ScreenBackground';
 import GradientHeader from '../components/GradientHeader';
 import PressableScale from '../components/PressableScale';
+import { Music } from '../components/icons';
 import { getCategory } from '../data/catalog';
 import { useBottomSpace } from '../hooks/useBottomSpace';
 import { colors, useTheme } from '../theme';
@@ -24,10 +26,12 @@ export default function CategoryScreen({ navigation, route }) {
 
   return (
     <View style={[styles.screen, { backgroundColor: theme.background }]}>
+      <ScreenBackground />
       <GradientHeader
         title={category?.name ?? ''}
         subtitle={`${subcategories.length} ${t('collections')} · ${category?.songCount ?? 0} ${t('songs')}`}
         color={category?.color ?? colors.primary}
+        image={category?.image}
       />
       <FlatList
         key={columns}
@@ -39,13 +43,23 @@ export default function CategoryScreen({ navigation, route }) {
         ListEmptyComponent={<EmptyState title={t('no_collections')} />}
         renderItem={({ item }) => (
           <PressableScale
-            style={[styles.card, { width: cardWidth }]}
+            style={[styles.card, { width: cardWidth, borderColor: `${colors.gold}55` }]}
             onPress={() => navigation.navigate('SongList', { subcategoryId: item.id })}
           >
             <ImageBackground source={item.image} style={styles.fill} resizeMode="cover" resizeMethod="resize">
-              <LinearGradient colors={['transparent', 'rgba(0,0,0,0.85)']} style={styles.gradient}>
-                <Text style={styles.name} numberOfLines={2}>{item.name}</Text>
-                <Text style={styles.count}>{item.songs.length} {t('songs')}</Text>
+              <LinearGradient
+                colors={['rgba(0,0,0,0.05)', 'rgba(0,0,0,0.25)', 'rgba(10,37,92,0.92)']}
+                locations={[0, 0.45, 1]}
+                style={styles.gradient}
+              >
+                <View style={styles.badge} accessibilityLabel={`${item.songs.length} ${t('songs')}`}>
+                  <Music color="#fff" size={11} />
+                  <Text style={styles.badgeText}>{item.songs.length} {t('songs')}</Text>
+                </View>
+                <View>
+                  <Text style={styles.name} numberOfLines={2}>{item.name}</Text>
+                  <View style={styles.rule} />
+                </View>
               </LinearGradient>
             </ImageBackground>
           </PressableScale>
@@ -58,8 +72,10 @@ export default function CategoryScreen({ navigation, route }) {
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   fill: { width: '100%', height: '100%' },
-  card: { height: 140, borderRadius: 15, overflow: 'hidden' },
-  gradient: { flex: 1, padding: 12, justifyContent: 'flex-end' },
-  name: { fontSize: 15, fontWeight: 'bold', color: '#fff' },
-  count: { fontSize: 11, color: '#fff', opacity: 0.85, marginTop: 4 },
+  card: { aspectRatio: 1, borderRadius: 20, overflow: 'hidden', borderWidth: 1 },
+  gradient: { flex: 1, padding: 14, justifyContent: 'space-between' },
+  badge: { alignSelf: 'flex-end', flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: 'rgba(0,0,0,0.45)', borderRadius: 12, paddingHorizontal: 9, paddingVertical: 4 },
+  badgeText: { color: '#fff', fontSize: 12, fontWeight: '700' },
+  name: { fontSize: 18, fontWeight: 'bold', color: '#fff', textShadowColor: 'rgba(0,0,0,0.6)', textShadowRadius: 4 },
+  rule: { width: 28, height: 2.5, borderRadius: 2, backgroundColor: colors.goldLight, marginVertical: 6 },
 });

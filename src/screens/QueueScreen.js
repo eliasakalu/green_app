@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import EmptyState from '../components/EmptyState';
 import IconButton from '../components/IconButton';
+import ScreenBackground from '../components/ScreenBackground';
 import SongRow from '../components/SongRow';
 import { ArrowLeft, ListMusic, Trash2 } from '../components/icons';
 import { getSong } from '../data/catalog';
@@ -29,6 +30,7 @@ export default function QueueScreen({ navigation }) {
 
   return (
     <View style={[styles.screen, { backgroundColor: theme.background, paddingTop: insets.top }]}>
+      <ScreenBackground />
       <View style={styles.header}>
         <IconButton icon={ArrowLeft} label={t('back')} color={theme.text} onPress={() => navigation.goBack()} style={styles.side} />
         <Text style={[styles.headerTitle, { color: theme.text }]} numberOfLines={1}>{t('queue')}</Text>

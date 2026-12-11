@@ -2,7 +2,8 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { AppState, FlatList, Image, ImageBackground, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import ScreenBackground from '../components/ScreenBackground';
+import ChurchHeader from '../components/ChurchHeader';
 import PressableScale from '../components/PressableScale';
 import SongRow from '../components/SongRow';
 import { ChevronRight, Play } from '../components/icons';
@@ -49,7 +50,6 @@ function greetingKey(hour) {
 
 export default function HomeScreen({ navigation }) {
   const theme = useTheme();
-  const insets = useSafeAreaInsets();
   const bottomSpace = useBottomSpace({ inTabs: true });
   const { t } = useTranslation();
   const language = useSettingsStore((s) => s.language);
@@ -90,28 +90,27 @@ export default function HomeScreen({ navigation }) {
   const openCategory = (category) => navigation.navigate('Category', { categoryId: category.id });
 
   return (
-    <ScrollView
-      style={{ flex: 1, backgroundColor: theme.background }}
+    <View style={{ flex: 1, backgroundColor: theme.background }}>
+      <ScreenBackground />
+      <ScrollView
+      style={{ flex: 1 }}
       contentContainerStyle={{ paddingBottom: bottomSpace }}
       showsVerticalScrollIndicator={false}
     >
       {/* ── Header ── */}
-      <LinearGradient
-        colors={[`${colors.primary}33`, `${colors.primary}00`]}
-        style={[styles.topHeader, { paddingTop: insets.top + 16 }]}
-      >
+      <ChurchHeader style={styles.topHeader}>
         <View style={styles.headerRow}>
           <View style={styles.headerLeft}>
-            <Text style={[styles.headerTitle, { color: theme.text }]}>{t(greetingKey(now.getHours()))}</Text>
-            <Text style={[styles.date, { color: theme.subText }]}>
+            <Text style={styles.headerTitle}>{t(greetingKey(now.getHours()))}</Text>
+            <Text style={styles.date}>
               {formatEthiopian(toEthiopian(now), language)}
             </Text>
             <LanguageSwitch />
           </View>
           <Image source={logo} style={styles.logo} />
         </View>
-        <Text style={[styles.appNameSub, { color: theme.subText }]}>{t('app_subtitle')}</Text>
-      </LinearGradient>
+        <Text style={styles.appNameSub}>{t('app_subtitle')}</Text>
+      </ChurchHeader>
 
       {/* ── Featured banner ── */}
       <PressableScale style={styles.banner} onPress={() => play([featured, ...others.slice(0, 20)], featured)}>
@@ -183,11 +182,11 @@ export default function HomeScreen({ navigation }) {
         ))}
       </View>
     </ScrollView>
+    </View>
   );
 }
 
 function LanguageSwitch() {
-  const theme = useTheme();
   const language = useSettingsStore((s) => s.language);
   const setLanguage = useSettingsStore((s) => s.setLanguage);
   return (
@@ -196,12 +195,12 @@ function LanguageSwitch() {
         <TouchableOpacity
           key={code}
           onPress={() => setLanguage(code)}
-          style={[styles.langBtn, language === code && { backgroundColor: `${colors.primary}22` }]}
+          style={[styles.langBtn, language === code && styles.langActive]}
           hitSlop={8}
           accessibilityRole="button"
           accessibilityState={{ selected: language === code }}
         >
-          <Text style={[styles.langText, { color: language === code ? theme.accent : theme.subText }]}>{label}</Text>
+          <Text style={[styles.langText, { color: language === code ? colors.goldLight : '#ffffffbb' }]}>{label}</Text>
         </TouchableOpacity>
       ))}
     </View>
@@ -210,7 +209,12 @@ function LanguageSwitch() {
 
 function SectionTitle({ text }) {
   const theme = useTheme();
-  return <Text style={[styles.sectionTitle, { color: theme.text }]}>{text}</Text>;
+  return (
+    <View style={styles.sectionRow}>
+      <View style={styles.sectionMark} />
+      <Text style={[styles.sectionTitle, { color: theme.text }]}>{text}</Text>
+    </View>
+  );
 }
 
 function SongCarousel({ songs, onPress }) {
@@ -234,18 +238,21 @@ function SongCarousel({ songs, onPress }) {
   );
 }
 
+const photoText = { textShadowColor: 'rgba(0,0,0,0.5)', textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 4 };
+
 const styles = StyleSheet.create({
   fill: { width: '100%', height: '100%' },
-  topHeader: { paddingHorizontal: 20, paddingBottom: 14 },
+  topHeader: { paddingHorizontal: 20, paddingBottom: 70 },
   headerRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   headerLeft: { flex: 1, marginRight: 14 },
-  headerTitle: { fontSize: 24, fontWeight: 'bold' },
-  date: { fontSize: 13, marginTop: 2 },
+  headerTitle: { fontSize: 26, fontWeight: 'bold', color: '#fff', ...photoText },
+  date: { fontSize: 14, marginTop: 2, color: colors.goldLight, fontWeight: '600', ...photoText },
   langRow: { flexDirection: 'row', marginTop: 8, gap: 8 },
   langBtn: { paddingHorizontal: 12, paddingVertical: 4, borderRadius: 8 },
   langText: { fontSize: 13, fontWeight: 'bold' },
-  logo: { width: 58, height: 58, borderRadius: 9 },
-  appNameSub: { fontSize: 12, marginTop: 8, letterSpacing: 0.3 },
+  langActive: { backgroundColor: 'rgba(255,255,255,0.18)' },
+  logo: { width: 60, height: 60, borderRadius: 12, borderWidth: 1.5, borderColor: `${colors.gold}aa` },
+  appNameSub: { fontSize: 12, marginTop: 10, letterSpacing: 0.3, color: '#ffffffd9', ...photoText },
   banner: { marginHorizontal: 20, marginBottom: 12 },
   bannerImage: { width: '100%', height: 220, overflow: 'hidden', borderRadius: 15, justifyContent: 'flex-end' },
   bannerRadius: { borderRadius: 15 },
@@ -259,7 +266,9 @@ const styles = StyleSheet.create({
   feastText: { flex: 1 },
   feastTitle: { fontSize: 15, fontWeight: 'bold' },
   feastWhen: { fontSize: 12, marginTop: 2 },
-  sectionTitle: { fontSize: 20, fontWeight: 'bold', marginLeft: 20, marginTop: 24, marginBottom: 14 },
+  sectionRow: { flexDirection: 'row', alignItems: 'center', marginLeft: 20, marginTop: 24, marginBottom: 14 },
+  sectionMark: { width: 4, height: 20, borderRadius: 2, backgroundColor: colors.gold, marginRight: 10 },
+  sectionTitle: { fontSize: 20, fontWeight: 'bold' },
   horizontalList: { paddingHorizontal: 20, gap: 12 },
   categoryCard: { width: 130, height: 130, borderRadius: 14, overflow: 'hidden' },
   categoryGradient: { flex: 1, padding: 10, justifyContent: 'flex-end' },

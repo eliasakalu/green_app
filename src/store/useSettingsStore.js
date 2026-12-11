@@ -14,9 +14,11 @@ export const useSettingsStore = create(
   persist(
     (set) => ({
       isDark: false,
+      lightStyle: 'cream', // 'cream' | 'sky'
       language: deviceLanguage(),
       toggleTheme: () => set((state) => ({ isDark: !state.isDark })),
       setLanguage: (language) => set({ language }),
+      setLightStyle: (lightStyle) => set({ lightStyle }),
     }),
     { name: 'settings-v1', storage: createJSONStorage(() => AsyncStorage) }
   )

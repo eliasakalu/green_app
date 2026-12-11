@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import ScreenBackground from '../components/ScreenBackground';
 import GradientHeader from '../components/GradientHeader';
 import LyricsView from '../components/LyricsView';
 import { getCategory, getSong } from '../data/catalog';
@@ -17,10 +18,12 @@ export default function LyricsScreen({ route }) {
 
   return (
     <View style={[styles.screen, { backgroundColor: theme.background }]}>
+      <ScreenBackground />
       <GradientHeader
         title={song.title}
         subtitle={t('lyrics_only')}
         color={getCategory(song.categoryId)?.color ?? colors.primary}
+        image={song.cover}
       />
       <LyricsView song={song} follow={false} bottomPadding={bottomSpace} />
     </View>

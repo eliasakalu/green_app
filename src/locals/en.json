@@ -133,5 +133,8 @@
   "all_rights": "All rights reserved.",
   "error_title": "Something went wrong",
   "error_body": "Please try again. Your hymns and playlists are safe.",
-  "try_again": "Try again"
+  "try_again": "Try again",
+  "light_style": "Light colour",
+  "style_cream": "Ivory gold",
+  "style_sky": "Sky blue"
 }

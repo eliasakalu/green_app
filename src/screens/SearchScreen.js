@@ -5,12 +5,13 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import EmptyState from '../components/EmptyState';
 import IconButton from '../components/IconButton';
 import PressableScale from '../components/PressableScale';
+import ScreenBackground from '../components/ScreenBackground';
 import SongRow from '../components/SongRow';
 import { Search, X } from '../components/icons';
 import { allSongs, genres, getSongsByGenre, searchSongs } from '../data/catalog';
 import { useBottomSpace } from '../hooks/useBottomSpace';
 import { useHymnPlayer } from '../hooks/useHymnPlayer';
-import { colors, useTheme } from '../theme';
+import { useTheme } from '../theme';
 
 export default function SearchScreen() {
   const theme = useTheme();
@@ -42,6 +43,7 @@ export default function SearchScreen() {
 
   return (
     <View style={[styles.screen, { backgroundColor: theme.background, paddingTop: insets.top + 16 }]}>
+      <ScreenBackground />
       <Text style={[styles.title, { color: theme.text }]}>{t('search')}</Text>
 
       <View style={[styles.searchBox, { backgroundColor: theme.input }]}>
@@ -90,7 +92,7 @@ export default function SearchScreen() {
             {genres.map((name) => (
               <PressableScale
                 key={name}
-                style={[styles.genreCard, { backgroundColor: `${colors.primary}33` }]}
+                style={[styles.genreCard, { backgroundColor: `${theme.tint}24`, borderColor: `${theme.tint}55`, borderWidth: 1 }]}
                 onPress={() => setGenre(name)}
               >
                 <Text style={[styles.genreText, { color: theme.text }]}>{name}</Text>

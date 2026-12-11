@@ -2,6 +2,7 @@ import React, { useCallback, useMemo, useState } from 'react';
 import { Alert, FlatList, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import EmptyState from '../components/EmptyState';
+import ScreenBackground from '../components/ScreenBackground';
 import GradientHeader from '../components/GradientHeader';
 import IconButton from '../components/IconButton';
 import NameForm from '../components/NameForm';
@@ -44,6 +45,7 @@ export default function PlaylistScreen({ navigation, route }) {
 
   return (
     <View style={[styles.screen, { backgroundColor: theme.background }]}>
+      <ScreenBackground />
       <FlatList
         data={songs}
         keyExtractor={(item) => String(item.id)}

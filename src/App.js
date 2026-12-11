@@ -53,6 +53,7 @@ const TABS = [
   { name: 'Profile', component: ProfileScreen, icon: User, label: 'navig.profile' },
 ];
 const TAB_NAMES = TABS.map((tab) => tab.name);
+const PHOTO_SCREENS = ['Home', 'Profile', 'Category', 'SongList', 'Playlist', 'LikedSongs', 'Lyrics'];
 
 function Tabs() {
   const theme = useTheme();
@@ -116,7 +117,8 @@ function Root() {
 
   return (
     <View style={[styles.fill, { backgroundColor: theme.background }]}>
-      <StatusBar style={theme.isDark ? 'light' : 'dark'} />
+      {/* These screens start with a dark photo header. */}
+      <StatusBar style={theme.isDark || PHOTO_SCREENS.includes(routeName) ? 'light' : 'dark'} />
       <NavigationContainer
         ref={navigationRef}
         theme={navigationTheme}

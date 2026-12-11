@@ -1,12 +1,14 @@
 import React from 'react';
 import { Image, Linking, ScrollView, StyleSheet, Switch, Text, TouchableOpacity, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Folder, Heart, Languages, Moon, Music, Sun } from '../components/icons';
+import ScreenBackground from '../components/ScreenBackground';
+import ChurchHeader from '../components/ChurchHeader';
+import { Folder, Heart, Languages, Moon, Music, Palette, Sun } from '../components/icons';
 import { allSongs, categories } from '../data/catalog';
 import { useBottomSpace } from '../hooks/useBottomSpace';
 import { useSettingsStore } from '../store/useSettingsStore';
-import { colors, useTheme } from '../theme';
+import { colors, LIGHT_STYLES, useTheme } from '../theme';
+import { LinearGradient } from 'expo-linear-gradient';
 import appConfig from '../../app.json';
 
 const logo = require('../../assets/logo.png');
@@ -16,9 +18,9 @@ const email = (address) => Linking.openURL(`mailto:${address}`).catch(() => {});
 export default function ProfileScreen() {
   const theme = useTheme();
   const { t } = useTranslation();
-  const insets = useSafeAreaInsets();
   const bottomSpace = useBottomSpace({ inTabs: true });
-  const { toggleTheme, setLanguage } = useSettingsStore.getState();
+  const { toggleTheme, setLanguage, setLightStyle } = useSettingsStore.getState();
+  const lightStyle = useSettingsStore((s) => s.lightStyle);
   const language = useSettingsStore((s) => s.language);
 
   const credits = [
@@ -31,17 +33,19 @@ export default function ProfileScreen() {
   ];
 
   return (
-    <ScrollView
-      style={{ flex: 1, backgroundColor: theme.background }}
+    <View style={{ flex: 1, backgroundColor: theme.background }}>
+      <ScreenBackground />
+      <ScrollView
+      style={{ flex: 1 }}
       contentContainerStyle={{ paddingBottom: bottomSpace }}
       showsVerticalScrollIndicator={false}
     >
       {/* ── Header / Logo ── */}
-      <View style={[styles.header, { backgroundColor: `${colors.primary}18`, paddingTop: insets.top + 16 }]}>
+      <ChurchHeader style={styles.header}>
         <Image source={logo} style={styles.logo} />
-        <Text style={[styles.appName,   { color: theme.text }]}>{t('app_name')}</Text>
-        <Text style={[styles.appSlogan, { color: theme.subText }]}>{t('app_subtitle')}</Text>
-      </View>
+        <Text style={styles.appName}>{t('app_name')}</Text>
+        <Text style={styles.appSlogan}>{t('app_subtitle')}</Text>
+      </ChurchHeader>
 
       {/* ── Stats ── */}
       <View style={styles.statsContainer}>
@@ -78,6 +82,37 @@ export default function ProfileScreen() {
               thumbColor="#fff"
             />
           </View>
+          {!theme.isDark && (
+            <>
+              <View style={[styles.separator, { backgroundColor: theme.border }]} />
+              <View style={styles.row}>
+                <View style={styles.rowLeft}>
+                  <Palette color={theme.text} size={20} />
+                  <Text style={[styles.rowText, { color: theme.text }]}>{t('light_style')}</Text>
+                </View>
+                <View style={styles.languages}>
+                  {Object.entries(LIGHT_STYLES).map(([name, look]) => {
+                    const selected = lightStyle === name;
+                    return (
+                      <TouchableOpacity
+                        key={name}
+                        onPress={() => setLightStyle(name)}
+                        style={[styles.swatchButton, selected && { borderColor: theme.accent }]}
+                        accessibilityRole="button"
+                        accessibilityLabel={t(`style_${name}`)}
+                        accessibilityState={{ selected }}
+                      >
+                        <LinearGradient colors={look.swatch} style={styles.swatch} />
+                        <Text style={[styles.swatchText, { color: selected ? theme.accent : theme.subText }]}>
+                          {t(`style_${name}`)}
+                        </Text>
+                      </TouchableOpacity>
+                    );
+                  })}
+                </View>
+              </View>
+            </>
+          )}
           <View style={[styles.separator, { backgroundColor: theme.border }]} />
           <View style={styles.row}>
             <View style={styles.rowLeft}>
@@ -166,14 +201,15 @@ export default function ProfileScreen() {
       </View>
 
     </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  header:       { alignItems: 'center', paddingBottom: 28, paddingHorizontal: 20 },
-  logo:         { width: 78, height: 78, borderRadius: 14, marginBottom: 14 },
-  appName:      { fontSize: 20, fontWeight: '800', textAlign: 'center', letterSpacing: 0.3 },
-  appSlogan:    { fontSize: 13, marginTop: 4, textAlign: 'center' },
+  header:       { alignItems: 'center', paddingBottom: 60, paddingHorizontal: 20 },
+  logo:         { width: 84, height: 84, borderRadius: 16, marginBottom: 14, borderWidth: 1.5, borderColor: `${colors.gold}aa` },
+  appName:      { fontSize: 20, fontWeight: '800', textAlign: 'center', letterSpacing: 0.3, color: '#fff', textShadowColor: 'rgba(0,0,0,0.5)', textShadowRadius: 4 },
+  appSlogan:    { fontSize: 13, marginTop: 4, textAlign: 'center', color: '#ffffffd9' },
 
   statsContainer: {
     flexDirection: 'row', justifyContent: 'space-around',
@@ -226,6 +262,9 @@ const styles = StyleSheet.create({
 
   activePill:     { paddingHorizontal: 10, paddingVertical: 4, borderRadius: 20 },
   languages:      { flexDirection: 'row', gap: 4 },
+  swatchButton:   { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 8, paddingVertical: 5, borderRadius: 20, borderWidth: 1.5, borderColor: 'transparent' },
+  swatch:         { width: 18, height: 18, borderRadius: 9, borderWidth: StyleSheet.hairlineWidth, borderColor: '#0003' },
+  swatchText:     { fontSize: 12, fontWeight: '600' },
   activePillText: { fontSize: 12, fontWeight: '600' },
 
   creditRow:   { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', paddingVertical: 14, gap: 12 },

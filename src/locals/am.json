@@ -133,5 +133,8 @@
   "all_rights": "መብቱ በሕግ የተጠበቀ ነው።",
   "error_title": "ችግር ተፈጥሯል",
   "error_body": "እባክዎ እንደገና ይሞክሩ። መዝሙራትዎ እና ስብስቦችዎ አልጠፉም።",
-  "try_again": "እንደገና ሞክር"
+  "try_again": "እንደገና ሞክር",
+  "light_style": "የብርሃን ቀለም",
+  "style_cream": "ወርቃማ",
+  "style_sky": "ሰማያዊ"
 }

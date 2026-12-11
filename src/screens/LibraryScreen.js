@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import ScreenBackground from '../components/ScreenBackground';
 import IconButton from '../components/IconButton';
 import NameForm from '../components/NameForm';
 import Sheet from '../components/Sheet';
@@ -31,6 +32,7 @@ export default function LibraryScreen({ navigation }) {
 
   return (
     <View style={[styles.screen, { backgroundColor: theme.background }]}>
+      <ScreenBackground />
       <ScrollView
         contentContainerStyle={{ paddingTop: insets.top + 16, paddingBottom: bottomSpace, paddingHorizontal: 20 }}
         showsVerticalScrollIndicator={false}

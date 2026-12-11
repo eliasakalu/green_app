@@ -18,6 +18,7 @@ export { default as Minimize2 } from 'lucide-react-native/icons/minimize-2';
 export { default as Moon } from 'lucide-react-native/icons/moon';
 export { default as MoreVertical } from 'lucide-react-native/icons/ellipsis-vertical';
 export { default as Music } from 'lucide-react-native/icons/music';
+export { default as Palette } from 'lucide-react-native/icons/palette';
 export { default as Pause } from 'lucide-react-native/icons/pause';
 export { default as Pencil } from 'lucide-react-native/icons/pencil';
 export { default as Play } from 'lucide-react-native/icons/play';

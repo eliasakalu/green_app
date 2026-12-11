@@ -2,6 +2,7 @@ import React, { useCallback, useMemo } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import EmptyState from '../components/EmptyState';
+import ScreenBackground from '../components/ScreenBackground';
 import GradientHeader from '../components/GradientHeader';
 import PlayButtons from '../components/PlayButtons';
 import SongRow from '../components/SongRow';
@@ -21,6 +22,7 @@ export default function SongListScreen({ route }) {
 
   return (
     <View style={[styles.screen, { backgroundColor: theme.background }]}>
+      <ScreenBackground />
       <FlatList
         data={songs}
         keyExtractor={(item) => String(item.id)}
@@ -37,6 +39,7 @@ export default function SongListScreen({ route }) {
               title={subcategory?.name ?? ''}
               subtitle={`${getCategory(subcategory?.categoryId)?.name ?? ''} · ${songs.length} ${t('songs')}`}
               color={subcategory?.color ?? colors.primary}
+              image={subcategory?.image}
             />
             <View style={styles.row}>
               <PlayButtons songs={songs} />
