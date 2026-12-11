@@ -43,7 +43,7 @@ export default function CategoryScreen({ navigation, route }) {
         ListEmptyComponent={<EmptyState title={t('no_collections')} />}
         renderItem={({ item }) => (
           <PressableScale
-            style={[styles.card, { width: cardWidth, borderColor: `${colors.gold}55` }]}
+            style={[styles.card, { width: cardWidth, borderColor: `${theme.highlight}66` }]}
             onPress={() => navigation.navigate('SongList', { subcategoryId: item.id })}
           >
             <ImageBackground source={item.image} style={styles.fill} resizeMode="cover" resizeMethod="resize">
@@ -58,7 +58,7 @@ export default function CategoryScreen({ navigation, route }) {
                 </View>
                 <View>
                   <Text style={styles.name} numberOfLines={2}>{item.name}</Text>
-                  <View style={styles.rule} />
+                  <View style={[styles.rule, { backgroundColor: theme.highlightOnPhoto }]} />
                 </View>
               </LinearGradient>
             </ImageBackground>
@@ -77,5 +77,5 @@ const styles = StyleSheet.create({
   badge: { alignSelf: 'flex-end', flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: 'rgba(0,0,0,0.45)', borderRadius: 12, paddingHorizontal: 9, paddingVertical: 4 },
   badgeText: { color: '#fff', fontSize: 12, fontWeight: '700' },
   name: { fontSize: 18, fontWeight: 'bold', color: '#fff', textShadowColor: 'rgba(0,0,0,0.6)', textShadowRadius: 4 },
-  rule: { width: 28, height: 2.5, borderRadius: 2, backgroundColor: colors.goldLight, marginVertical: 6 },
+  rule: { width: 28, height: 2.5, borderRadius: 2, marginVertical: 6 },
 });

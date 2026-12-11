@@ -14,7 +14,7 @@ import { getSongs } from '../data/catalog';
 import { useBottomSpace } from '../hooks/useBottomSpace';
 import { useHymnPlayer } from '../hooks/useHymnPlayer';
 import { useLibraryStore } from '../store/useLibraryStore';
-import { colors, useTheme } from '../theme';
+import { useTheme } from '../theme';
 
 export default function PlaylistScreen({ navigation, route }) {
   const theme = useTheme();
@@ -60,7 +60,6 @@ export default function PlaylistScreen({ navigation, route }) {
             <GradientHeader
               title={playlist.name}
               subtitle={`${songs.length} ${t('songs')}`}
-              color={colors.primary}
               actions={
                 <>
                   <IconButton icon={Pencil} size={20} color="#fff" label={t('rename_playlist')} onPress={() => setRenaming(true)} />

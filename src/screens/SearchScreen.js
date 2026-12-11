@@ -92,7 +92,7 @@ export default function SearchScreen() {
             {genres.map((name) => (
               <PressableScale
                 key={name}
-                style={[styles.genreCard, { backgroundColor: `${theme.tint}24`, borderColor: `${theme.tint}55`, borderWidth: 1 }]}
+                style={[styles.genreCard, { backgroundColor: `${theme.highlight}24`, borderColor: `${theme.highlight}55`, borderWidth: 1 }]}
                 onPress={() => setGenre(name)}
               >
                 <Text style={[styles.genreText, { color: theme.text }]}>{name}</Text>

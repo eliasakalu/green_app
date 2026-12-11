@@ -31,7 +31,7 @@ export default function ScreenBackground() {
           right: -size * 0.3,
           top: height * 0.38,
           opacity: theme.emblemOpacity,
-          tintColor: theme.emblem,
+          tintColor: theme.highlight,
         }}
       />
     </View>

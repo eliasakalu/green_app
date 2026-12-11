@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { colors, useTheme } from '../theme';
+import { useTheme } from '../theme';
 
 /** Text box with Cancel / Save, for naming a playlist. */
 export default function NameForm({ initialName = '', submitLabel, onSubmit, onCancel }) {
@@ -29,7 +29,7 @@ export default function NameForm({ initialName = '', submitLabel, onSubmit, onCa
           <Text style={[styles.buttonText, { color: theme.text }]}>{t('cancel')}</Text>
         </TouchableOpacity>
         <TouchableOpacity
-          style={[styles.button, { backgroundColor: colors.primary, opacity: clean ? 1 : 0.5 }]}
+          style={[styles.button, { backgroundColor: theme.accent, opacity: clean ? 1 : 0.5 }]}
           onPress={submit}
           disabled={!clean}
         >

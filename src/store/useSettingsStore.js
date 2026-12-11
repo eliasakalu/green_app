@@ -14,7 +14,7 @@ export const useSettingsStore = create(
   persist(
     (set) => ({
       isDark: false,
-      lightStyle: 'cream', // 'cream' | 'sky'
+      lightStyle: 'cream', // colour style: 'cream' | 'sky' (light and dark)
       language: deviceLanguage(),
       toggleTheme: () => set((state) => ({ isDark: !state.isDark })),
       setLanguage: (language) => set({ language }),

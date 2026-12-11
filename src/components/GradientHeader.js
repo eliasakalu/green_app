@@ -14,8 +14,9 @@ const church = require('../../assets/church.jpg');
  * Header of the list screens: a picture (the category's, or the church) tinted
  * with the category colour and faded into the page.
  */
-export default function GradientHeader({ title, subtitle, color = colors.primary, image = church, actions, children }) {
+export default function GradientHeader({ title, subtitle, color, image = church, actions, children }) {
   const theme = useTheme();
+  const tint = color ?? theme.accent;
   const insets = useSafeAreaInsets();
   const navigation = useNavigation();
   const { t } = useTranslation();
@@ -28,7 +29,7 @@ export default function GradientHeader({ title, subtitle, color = colors.primary
       resizeMethod="resize"
     >
       <LinearGradient
-        colors={[`${colors.brand}B3`, `${color}66`, `${colors.brand}D9`, theme.background]}
+        colors={[`${colors.brand}B3`, `${tint}66`, `${colors.brand}D9`, theme.background]}
         locations={[0, 0.35, 0.8, 1]}
         style={StyleSheet.absoluteFill}
       />
@@ -38,7 +39,7 @@ export default function GradientHeader({ title, subtitle, color = colors.primary
       </View>
       {children}
       <Text style={styles.title} numberOfLines={2}>{title}</Text>
-      <View style={styles.rule} />
+      <View style={[styles.rule, { backgroundColor: theme.highlightOnPhoto }]} />
       <Text style={styles.subtitle}>{subtitle}</Text>
     </ImageBackground>
   );
@@ -52,6 +53,6 @@ const styles = StyleSheet.create({
   bar: { position: 'absolute', left: 12, right: 12, flexDirection: 'row', justifyContent: 'space-between' },
   actions: { flexDirection: 'row' },
   title: { fontSize: 30, fontWeight: 'bold', color: '#fff', textAlign: 'center', paddingHorizontal: 20, ...shadow },
-  rule: { width: 44, height: 3, borderRadius: 2, backgroundColor: colors.goldLight, alignSelf: 'center', marginVertical: 10 },
+  rule: { width: 44, height: 3, borderRadius: 2, alignSelf: 'center', marginVertical: 10 },
   subtitle: { fontSize: 14, color: '#ffffffe6', textAlign: 'center', fontWeight: '500', ...shadow },
 });

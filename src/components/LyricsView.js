@@ -3,7 +3,7 @@ import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-nati
 import { useTranslation } from 'react-i18next';
 import { usePlayerStore } from '../store/usePlayerStore';
 import { useProgressStore } from '../store/useProgressStore';
-import { colors, useTheme } from '../theme';
+import { useTheme } from '../theme';
 import { activeLineIndex } from '../utils/lyrics';
 
 const RESUME_AFTER_MS = 4000; // auto-scroll pauses this long after a manual scroll
@@ -95,7 +95,7 @@ export default function LyricsView({ song, follow = true, bottomPadding = 8 }) {
 
       {synced && userScrolling && active >= 0 && (
         <TouchableOpacity
-          style={styles.jump}
+          style={[styles.jump, { backgroundColor: theme.accent }]}
           onPress={() => {
             clearTimeout(resumeTimer.current);
             setUserScrolling(false);
@@ -114,6 +114,6 @@ const styles = StyleSheet.create({
   line: { fontSize: 17, fontWeight: '500', lineHeight: 27, textAlign: 'center', paddingHorizontal: 40, paddingVertical: 5 },
   dim: { opacity: 0.4 },
   active: { fontWeight: '700' },
-  jump: { position: 'absolute', bottom: 10, alignSelf: 'center', backgroundColor: colors.primary, paddingHorizontal: 16, paddingVertical: 8, borderRadius: 20 },
+  jump: { position: 'absolute', bottom: 10, alignSelf: 'center', paddingHorizontal: 16, paddingVertical: 8, borderRadius: 20 },
   jumpText: { color: '#fff', fontSize: 13, fontWeight: 'bold' },
 });

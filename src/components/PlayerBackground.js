@@ -23,6 +23,8 @@ export default function PlayerBackground({ cover }) {
         source={cover}
         style={{ position: 'absolute', top: -60, left: -60, width: width + 120, height: height + 120 }}
         blurRadius={28} resizeMode="cover" resizeMethod="resize" />
+      {/* Tint the picture with the chosen colour, so a gold cover cannot turn the Sky theme golden. */}
+      <View style={[StyleSheet.absoluteFill, { backgroundColor: theme.highlight, opacity: theme.isDark ? 0.35 : 0.5 }]} />
       <LinearGradient
         colors={[`${colors.brand}${theme.isDark ? '8C' : '59'}`, `${colors.brand}00`]}
         locations={[0, 0.45]}
@@ -43,7 +45,7 @@ export default function PlayerBackground({ cover }) {
           left: (width - size) / 2,
           top: height * 0.3,
           opacity: theme.emblemOpacity * 0.8,
-          tintColor: theme.emblem,
+          tintColor: theme.highlight,
         }}
       />
     </View>

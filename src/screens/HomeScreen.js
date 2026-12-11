@@ -102,12 +102,12 @@ export default function HomeScreen({ navigation }) {
         <View style={styles.headerRow}>
           <View style={styles.headerLeft}>
             <Text style={styles.headerTitle}>{t(greetingKey(now.getHours()))}</Text>
-            <Text style={styles.date}>
+            <Text style={[styles.date, { color: theme.highlightOnPhoto }]}>
               {formatEthiopian(toEthiopian(now), language)}
             </Text>
             <LanguageSwitch />
           </View>
-          <Image source={logo} style={styles.logo} />
+          <Image source={logo} style={[styles.logo, { borderColor: `${theme.highlightOnPhoto}aa` }]} />
         </View>
         <Text style={styles.appNameSub}>{t('app_subtitle')}</Text>
       </ChurchHeader>
@@ -131,7 +131,7 @@ export default function HomeScreen({ navigation }) {
       {/* ── Upcoming feast ── */}
       {feastCategory && (
         <TouchableOpacity
-          style={[styles.feast, { backgroundColor: `${colors.gold}22`, borderColor: `${colors.gold}88` }]}
+          style={[styles.feast, { backgroundColor: `${theme.highlight}22`, borderColor: `${theme.highlight}88` }]}
           onPress={() => openCategory(feastCategory)}
           accessibilityRole="button"
         >
@@ -141,7 +141,7 @@ export default function HomeScreen({ navigation }) {
               {feastWhen} · {formatEthiopian(feast.date, language)}
             </Text>
           </View>
-          <ChevronRight color={colors.gold} size={20} />
+          <ChevronRight color={theme.highlight} size={20} />
         </TouchableOpacity>
       )}
 
@@ -187,6 +187,7 @@ export default function HomeScreen({ navigation }) {
 }
 
 function LanguageSwitch() {
+  const theme = useTheme();
   const language = useSettingsStore((s) => s.language);
   const setLanguage = useSettingsStore((s) => s.setLanguage);
   return (
@@ -200,7 +201,7 @@ function LanguageSwitch() {
           accessibilityRole="button"
           accessibilityState={{ selected: language === code }}
         >
-          <Text style={[styles.langText, { color: language === code ? colors.goldLight : '#ffffffbb' }]}>{label}</Text>
+          <Text style={[styles.langText, { color: language === code ? theme.highlightOnPhoto : '#ffffffbb' }]}>{label}</Text>
         </TouchableOpacity>
       ))}
     </View>
@@ -211,7 +212,7 @@ function SectionTitle({ text }) {
   const theme = useTheme();
   return (
     <View style={styles.sectionRow}>
-      <View style={styles.sectionMark} />
+      <View style={[styles.sectionMark, { backgroundColor: theme.highlight }]} />
       <Text style={[styles.sectionTitle, { color: theme.text }]}>{text}</Text>
     </View>
   );
@@ -246,12 +247,12 @@ const styles = StyleSheet.create({
   headerRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   headerLeft: { flex: 1, marginRight: 14 },
   headerTitle: { fontSize: 26, fontWeight: 'bold', color: '#fff', ...photoText },
-  date: { fontSize: 14, marginTop: 2, color: colors.goldLight, fontWeight: '600', ...photoText },
+  date: { fontSize: 14, marginTop: 2, fontWeight: '600', ...photoText },
   langRow: { flexDirection: 'row', marginTop: 8, gap: 8 },
   langBtn: { paddingHorizontal: 12, paddingVertical: 4, borderRadius: 8 },
   langText: { fontSize: 13, fontWeight: 'bold' },
   langActive: { backgroundColor: 'rgba(255,255,255,0.18)' },
-  logo: { width: 60, height: 60, borderRadius: 12, borderWidth: 1.5, borderColor: `${colors.gold}aa` },
+  logo: { width: 60, height: 60, borderRadius: 12, borderWidth: 1.5 },
   appNameSub: { fontSize: 12, marginTop: 10, letterSpacing: 0.3, color: '#ffffffd9', ...photoText },
   banner: { marginHorizontal: 20, marginBottom: 12 },
   bannerImage: { width: '100%', height: 220, overflow: 'hidden', borderRadius: 15, justifyContent: 'flex-end' },
@@ -267,7 +268,7 @@ const styles = StyleSheet.create({
   feastTitle: { fontSize: 15, fontWeight: 'bold' },
   feastWhen: { fontSize: 12, marginTop: 2 },
   sectionRow: { flexDirection: 'row', alignItems: 'center', marginLeft: 20, marginTop: 24, marginBottom: 14 },
-  sectionMark: { width: 4, height: 20, borderRadius: 2, backgroundColor: colors.gold, marginRight: 10 },
+  sectionMark: { width: 4, height: 20, borderRadius: 2, marginRight: 10 },
   sectionTitle: { fontSize: 20, fontWeight: 'bold' },
   horizontalList: { paddingHorizontal: 20, gap: 12 },
   categoryCard: { width: 130, height: 130, borderRadius: 14, overflow: 'hidden' },

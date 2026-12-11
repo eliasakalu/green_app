@@ -42,7 +42,7 @@ export default function LikedSongsScreen() {
               </View>
             </GradientHeader>
             <View style={styles.row}>
-              <PlayButtons songs={songs} color={colors.primary} />
+              <PlayButtons songs={songs} color={theme.accent} />
             </View>
           </>
         }

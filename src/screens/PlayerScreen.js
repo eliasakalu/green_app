@@ -17,7 +17,7 @@ import { useArtistName } from '../hooks/useArtistName';
 import { useLibraryStore } from '../store/useLibraryStore';
 import { useCurrentSong, usePlayerStore } from '../store/usePlayerStore';
 import { useUiStore } from '../store/useUiStore';
-import { colors, useTheme } from '../theme';
+import { useTheme } from '../theme';
 
 export default function PlayerScreen({ navigation }) {
   const theme = useTheme();
@@ -65,7 +65,7 @@ export default function PlayerScreen({ navigation }) {
         {!bigLyrics && (
           <Image
             source={song.cover}
-            style={[styles.artwork, { width: artSize, height: artSize }]}
+            style={[styles.artwork, { width: artSize, height: artSize, borderColor: `${theme.highlight}88` }]}
             accessibilityIgnoresInvertColors
           />
         )}
@@ -183,7 +183,7 @@ const styles = StyleSheet.create({
   headerCenter: { flex: 1, alignItems: 'center' },
   headerLabel: { fontSize: 10, fontWeight: 'bold', letterSpacing: 1, opacity: 0.75 },
   headerCategory: { fontSize: 12, fontWeight: 'bold', marginTop: 1 },
-  artwork: { alignSelf: 'center', marginTop: 14, borderRadius: 20, borderWidth: 1, borderColor: `${colors.gold}66` },
+  artwork: { alignSelf: 'center', marginTop: 14, borderRadius: 20, borderWidth: 1 },
   songInfo: { alignItems: 'center', paddingHorizontal: 24, marginTop: 14 },
   trackName: { fontSize: 20, fontWeight: '700', textAlign: 'center' },
   artistName: { fontSize: 14, marginTop: 4, fontWeight: '500' },

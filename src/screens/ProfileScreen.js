@@ -7,7 +7,7 @@ import { Folder, Heart, Languages, Moon, Music, Palette, Sun } from '../componen
 import { allSongs, categories } from '../data/catalog';
 import { useBottomSpace } from '../hooks/useBottomSpace';
 import { useSettingsStore } from '../store/useSettingsStore';
-import { colors, LIGHT_STYLES, useTheme } from '../theme';
+import { colors, THEMES, useTheme } from '../theme';
 import { LinearGradient } from 'expo-linear-gradient';
 import appConfig from '../../app.json';
 
@@ -42,7 +42,7 @@ export default function ProfileScreen() {
     >
       {/* ── Header / Logo ── */}
       <ChurchHeader style={styles.header}>
-        <Image source={logo} style={styles.logo} />
+        <Image source={logo} style={[styles.logo, { borderColor: `${theme.highlightOnPhoto}aa` }]} />
         <Text style={styles.appName}>{t('app_name')}</Text>
         <Text style={styles.appSlogan}>{t('app_subtitle')}</Text>
       </ChurchHeader>
@@ -78,12 +78,11 @@ export default function ProfileScreen() {
             <Switch
               value={theme.isDark}
               onValueChange={toggleTheme}
-              trackColor={{ false: '#767577', true: colors.primary }}
+              trackColor={{ false: '#767577', true: theme.accent }}
               thumbColor="#fff"
             />
           </View>
-          {!theme.isDark && (
-            <>
+          <>
               <View style={[styles.separator, { backgroundColor: theme.border }]} />
               <View style={styles.row}>
                 <View style={styles.rowLeft}>
@@ -91,7 +90,7 @@ export default function ProfileScreen() {
                   <Text style={[styles.rowText, { color: theme.text }]}>{t('light_style')}</Text>
                 </View>
                 <View style={styles.languages}>
-                  {Object.entries(LIGHT_STYLES).map(([name, look]) => {
+                  {Object.entries(THEMES).map(([name, look]) => {
                     const selected = lightStyle === name;
                     return (
                       <TouchableOpacity
@@ -112,7 +111,6 @@ export default function ProfileScreen() {
                 </View>
               </View>
             </>
-          )}
           <View style={[styles.separator, { backgroundColor: theme.border }]} />
           <View style={styles.row}>
             <View style={styles.rowLeft}>
@@ -124,7 +122,7 @@ export default function ProfileScreen() {
                 <TouchableOpacity
                   key={code}
                   onPress={() => setLanguage(code)}
-                  style={[styles.activePill, language === code && { backgroundColor: `${colors.primary}22` }]}
+                  style={[styles.activePill, language === code && { backgroundColor: `${theme.accent}22` }]}
                   accessibilityRole="button"
                   accessibilityState={{ selected: language === code }}
                 >
@@ -139,7 +137,7 @@ export default function ProfileScreen() {
               <Music color={theme.text} size={20} />
               <Text style={[styles.rowText, { color: theme.text }]}>{t('offline_app')}</Text>
             </View>
-            <View style={[styles.activePill, { backgroundColor: `${colors.primary}22` }]}>
+            <View style={[styles.activePill, { backgroundColor: `${theme.accent}22` }]}>
               <Text style={[styles.activePillText, { color: theme.accent }]}>{t('status_active')}</Text>
             </View>
           </View>
@@ -159,7 +157,7 @@ export default function ProfileScreen() {
         <Text style={[styles.sectionLabel, { color: theme.subText }]}>{t('about_section')}</Text>
 
         {/* ── Mission / Jubilee card — sits at the TOP of About ── */}
-        <View style={[styles.missionCard, { backgroundColor: `${colors.primary}14`, borderColor: `${colors.primary}44` }]}>
+        <View style={[styles.missionCard, { backgroundColor: `${theme.accent}14`, borderColor: `${theme.accent}44` }]}>
           {/* Gold jubilee badge */}
           <View style={[styles.jubileeBadge, { backgroundColor: colors.gold }]}>
             <Text style={styles.jubileeBadgeText}>🎉 {t('jubilee_badge')}</Text>
@@ -207,7 +205,7 @@ export default function ProfileScreen() {
 
 const styles = StyleSheet.create({
   header:       { alignItems: 'center', paddingBottom: 60, paddingHorizontal: 20 },
-  logo:         { width: 84, height: 84, borderRadius: 16, marginBottom: 14, borderWidth: 1.5, borderColor: `${colors.gold}aa` },
+  logo:         { width: 84, height: 84, borderRadius: 16, marginBottom: 14, borderWidth: 1.5 },
   appName:      { fontSize: 20, fontWeight: '800', textAlign: 'center', letterSpacing: 0.3, color: '#fff', textShadowColor: 'rgba(0,0,0,0.5)', textShadowRadius: 4 },
   appSlogan:    { fontSize: 13, marginTop: 4, textAlign: 'center', color: '#ffffffd9' },
 
