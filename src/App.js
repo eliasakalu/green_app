@@ -13,16 +13,16 @@ import {
 } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
 import { useLibraryStore } from './store/useLibraryStore';
 import { usePlayerStore } from './store/usePlayerStore';
 import { useSettingsStore } from './store/useSettingsStore';
-import { TAB_BAR_HEIGHT, useTheme } from './theme';
+import { useTheme } from './theme';
 
 import ErrorBoundary from './components/ErrorBoundary';
-import MiniPlayer from './components/MiniPlayer';
+import BottomBar from './components/BottomBar';
 import PlaylistModal from './components/PlaylistModal';
 import SongMenu from './components/SongMenu';
 import Toast from './components/Toast';
@@ -52,37 +52,40 @@ const TABS = [
   { name: 'Library', component: LibraryScreen, icon: Library, label: 'navig.library' },
   { name: 'Profile', component: ProfileScreen, icon: User, label: 'navig.profile' },
 ];
-const TAB_NAMES = TABS.map((tab) => tab.name);
 const PHOTO_SCREENS = ['Home', 'Profile', 'Category', 'SongList', 'Playlist', 'LikedSongs', 'Lyrics'];
 
+// Each tab keeps its own history, as in Spotify, so the tabs and the mini player
+// stay on every page. Pressing the open tab again goes back to its first page.
+const tabStacks = Object.fromEntries(
+  TABS.map(({ name, component }) => [
+    name,
+    function TabStack() {
+      return (
+        <Stack.Navigator screenOptions={{ headerShown: false }}>
+          <Stack.Screen name={name} component={component} />
+          <Stack.Screen name="Category" component={CategoryScreen} />
+          <Stack.Screen name="SongList" component={SongListScreen} />
+          <Stack.Screen name="Playlist" component={PlaylistScreen} />
+          <Stack.Screen name="LikedSongs" component={LikedSongsScreen} />
+          <Stack.Screen name="Lyrics" component={LyricsScreen} />
+        </Stack.Navigator>
+      );
+    },
+  ])
+);
+
+const renderBottomBar = (props) => <BottomBar {...props} />;
+
 function Tabs() {
-  const theme = useTheme();
-  const insets = useSafeAreaInsets();
   const { t } = useTranslation();
 
   return (
-    <Tab.Navigator
-      screenOptions={{
-        headerShown: false,
-        tabBarHideOnKeyboard: true,
-        tabBarActiveTintColor: theme.accent,
-        tabBarInactiveTintColor: theme.subText,
-        tabBarLabelStyle: { fontSize: 11, fontWeight: '600' },
-        tabBarStyle: {
-          backgroundColor: theme.card,
-          borderTopWidth: 0,
-          elevation: 0,
-          height: TAB_BAR_HEIGHT + insets.bottom,
-          paddingTop: 8,
-          paddingBottom: insets.bottom + 4,
-        },
-      }}
-    >
-      {TABS.map(({ name, component, icon: Icon, label }) => (
+    <Tab.Navigator tabBar={renderBottomBar} screenOptions={{ headerShown: false }}>
+      {TABS.map(({ name, icon: Icon, label }) => (
         <Tab.Screen
           key={name}
-          name={name}
-          component={component}
+          name={`${name}Tab`}
+          component={tabStacks[name]}
           options={{
             title: t(label),
             tabBarIcon: ({ color, size }) => <Icon color={color} size={size} />,
@@ -95,7 +98,6 @@ function Tabs() {
 
 function Root() {
   const theme = useTheme();
-  const insets = useSafeAreaInsets();
   const [routeName, setRouteName] = useState('Home');
 
   const onNavigate = useCallback(() => {
@@ -113,7 +115,6 @@ function Root() {
     ...base,
     colors: { ...base.colors, background: theme.background, card: theme.card, text: theme.text },
   };
-  const tabBarSpace = TAB_NAMES.includes(routeName) ? TAB_BAR_HEIGHT : 0;
 
   return (
     <View style={[styles.fill, { backgroundColor: theme.background }]}>
@@ -130,11 +131,6 @@ function Root() {
       >
         <Stack.Navigator screenOptions={{ headerShown: false }}>
           <Stack.Screen name="Main" component={Tabs} />
-          <Stack.Screen name="Category" component={CategoryScreen} />
-          <Stack.Screen name="SongList" component={SongListScreen} />
-          <Stack.Screen name="Playlist" component={PlaylistScreen} />
-          <Stack.Screen name="LikedSongs" component={LikedSongsScreen} />
-          <Stack.Screen name="Lyrics" component={LyricsScreen} />
           <Stack.Screen
             name="Player"
             component={PlayerScreen}
@@ -144,12 +140,6 @@ function Root() {
         </Stack.Navigator>
       </NavigationContainer>
 
-      {routeName !== 'Player' && (
-        <MiniPlayer
-          bottom={insets.bottom + tabBarSpace + 8}
-          onOpen={() => navigationRef.navigate('Player')}
-        />
-      )}
       <SongMenu />
       <PlaylistModal />
       <Toast />

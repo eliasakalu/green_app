@@ -18,7 +18,7 @@ export default function LibraryScreen({ navigation }) {
   const theme = useTheme();
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  const bottomSpace = useBottomSpace({ inTabs: true });
+  const bottomSpace = useBottomSpace();
   const play = useHymnPlayer();
   const likedCount = useLibraryStore((s) => s.likedIds.length);
   const playlists = useLibraryStore((s) => s.playlists);

@@ -16,7 +16,7 @@ export default function QueueScreen({ navigation }) {
   const theme = useTheme();
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  const bottomSpace = useBottomSpace();
+  const bottomSpace = useBottomSpace({ overTabs: false });
   const queue = usePlayerStore((s) => s.queue);
   const index = usePlayerStore((s) => s.index);
   const { jumpTo, removeFromQueue, clearUpcoming } = usePlayerStore.getState();

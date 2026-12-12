@@ -17,7 +17,7 @@ export default function SearchScreen() {
   const theme = useTheme();
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  const bottomSpace = useBottomSpace({ inTabs: true });
+  const bottomSpace = useBottomSpace();
   const play = useHymnPlayer();
   const [query, setQuery] = useState('');
   const [genre, setGenre] = useState(null);

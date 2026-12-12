@@ -68,13 +68,13 @@ function SongRow({ song, number, playlistId, onPress, right, border = true }) {
 export default memo(SongRow);
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 10 },
+  row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 8 },
   number: { width: 35, alignItems: 'center' },
   numberText: { fontSize: 14, fontWeight: '500' },
-  cover: { width: 50, height: 50, borderRadius: 8, marginRight: 12 },
+  cover: { width: 48, height: 48, borderRadius: 6, marginRight: 12 },
   info: { flex: 1, minWidth: 0 },
   title: { fontSize: 16, fontWeight: '500' },
-  artist: { fontSize: 12, marginTop: 2 },
+  artist: { fontSize: 13, marginTop: 2 },
   duration: { fontSize: 12, marginLeft: 10 },
   more: { marginRight: -12 },
 });

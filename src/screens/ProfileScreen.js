@@ -18,7 +18,7 @@ const email = (address) => Linking.openURL(`mailto:${address}`).catch(() => {});
 export default function ProfileScreen() {
   const theme = useTheme();
   const { t } = useTranslation();
-  const bottomSpace = useBottomSpace({ inTabs: true });
+  const bottomSpace = useBottomSpace();
   const { toggleTheme, setLanguage, setLightStyle } = useSettingsStore.getState();
   const lightStyle = useSettingsStore((s) => s.lightStyle);
   const language = useSettingsStore((s) => s.language);

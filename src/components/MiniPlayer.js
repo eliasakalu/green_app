@@ -4,12 +4,15 @@ import { useTranslation } from 'react-i18next';
 import { usePlayerStore, useCurrentSong } from '../store/usePlayerStore';
 import { useProgressStore } from '../store/useProgressStore';
 import { useArtistName } from '../hooks/useArtistName';
-import { colors, MINI_PLAYER_HEIGHT, useTheme } from '../theme';
+import { MINI_PLAYER_HEIGHT, useTheme } from '../theme';
 import IconButton from './IconButton';
 import { Pause, Play, SkipForward, X } from './icons';
 
-/** Floating player shown on every screen except the full player. */
-export default function MiniPlayer({ bottom, onOpen }) {
+/**
+ * Now-playing card that sits on top of the tabs, tinted by the hymn's own
+ * picture like Spotify's. Tapping it opens the full player.
+ */
+export default function MiniPlayer({ onOpen }) {
   const theme = useTheme();
   const { t } = useTranslation();
   const artistName = useArtistName();
@@ -21,8 +24,11 @@ export default function MiniPlayer({ bottom, onOpen }) {
   if (!song || !isOpen) return null;
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.card, bottom }]}>
-      <ProgressLine color={theme.accent} />
+    <View style={[styles.card, { backgroundColor: theme.card }]}>
+      {/* The blurred picture under a veil of the card colour gives each hymn its own tint. */}
+      <Image source={song.cover} blurRadius={18} resizeMethod="resize" style={styles.tint} />
+      <View style={[StyleSheet.absoluteFill, { backgroundColor: theme.card, opacity: theme.isDark ? 0.72 : 0.8 }]} />
+
       <View style={styles.content}>
         <TouchableOpacity
           style={styles.open}
@@ -42,41 +48,45 @@ export default function MiniPlayer({ bottom, onOpen }) {
           label={t(isPlaying ? 'pause' : 'play')}
           color={theme.text}
           fill={theme.text}
+          size={22}
           onPress={togglePlay}
+          style={styles.button}
         />
-        <IconButton icon={SkipForward} label={t('next')} color={theme.text} fill={theme.text} onPress={next} />
-        <IconButton icon={X} label={t('close')} color={theme.subText} size={20} onPress={close} style={styles.close} />
+        <IconButton icon={SkipForward} label={t('next')} color={theme.text} fill={theme.text} size={20} onPress={next} style={styles.button} />
+        <IconButton icon={X} label={t('close')} color={theme.subText} size={18} onPress={close} style={styles.button} />
       </View>
+
+      <ProgressLine color={theme.accent} track={`${theme.text}22`} />
     </View>
   );
 }
 
-function ProgressLine({ color }) {
+function ProgressLine({ color, track }) {
   const percent = useProgressStore((s) => (s.duration > 0 ? Math.min(100, (s.position / s.duration) * 100) : 0));
   return (
-    <View style={styles.progressBg}>
+    <View style={[styles.progress, { backgroundColor: track }]}>
       <View style={[styles.progressFill, { width: `${percent}%`, backgroundColor: color }]} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    position: 'absolute',
-    left: 10,
-    right: 10,
+  card: {
     height: MINI_PLAYER_HEIGHT,
-    borderRadius: 12,
+    marginHorizontal: 8,
+    marginBottom: 4,
+    borderRadius: 10,
     overflow: 'hidden',
-    boxShadow: '0 4px 10px rgba(0,0,0,0.3)',
+    boxShadow: '0 2px 8px rgba(0,0,0,0.25)',
   },
-  progressBg: { height: 2, backgroundColor: `${colors.primary}22` },
-  progressFill: { height: 2 },
-  content: { flex: 1, flexDirection: 'row', alignItems: 'center', paddingLeft: 10 },
+  tint: { ...StyleSheet.absoluteFillObject, width: '100%', height: '100%', transform: [{ scale: 1.6 }] },
+  content: { flex: 1, flexDirection: 'row', alignItems: 'center', paddingLeft: 8, paddingRight: 2 },
   open: { flex: 1, flexDirection: 'row', alignItems: 'center', minWidth: 0 },
-  cover: { width: 42, height: 42, borderRadius: 6 },
-  info: { flex: 1, marginLeft: 12, minWidth: 0 },
-  title: { fontSize: 14, fontWeight: 'bold' },
-  artist: { fontSize: 12, marginTop: 1 },
-  close: { minWidth: 38 },
+  cover: { width: 40, height: 40, borderRadius: 5 },
+  info: { flex: 1, marginLeft: 10, minWidth: 0 },
+  title: { fontSize: 13.5, fontWeight: '700' },
+  artist: { fontSize: 12, marginTop: 2 },
+  button: { minWidth: 40 },
+  progress: { position: 'absolute', left: 8, right: 8, bottom: 0, height: 2, borderRadius: 1, overflow: 'hidden' },
+  progressFill: { height: 2 },
 });

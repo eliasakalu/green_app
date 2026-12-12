@@ -13,7 +13,7 @@ import { useBottomSpace } from '../hooks/useBottomSpace';
 import { useHymnPlayer } from '../hooks/useHymnPlayer';
 import { useLibraryStore } from '../store/useLibraryStore';
 import { useSettingsStore } from '../store/useSettingsStore';
-import { colors, useTheme } from '../theme';
+import { useTheme } from '../theme';
 import { dayNumber, formatEthiopian, toEthiopian, upcomingFeast } from '../utils/ethiopianCalendar';
 import { seededRandom, shuffle } from '../utils/random';
 
@@ -50,7 +50,7 @@ function greetingKey(hour) {
 
 export default function HomeScreen({ navigation }) {
   const theme = useTheme();
-  const bottomSpace = useBottomSpace({ inTabs: true });
+  const bottomSpace = useBottomSpace();
   const { t } = useTranslation();
   const language = useSettingsStore((s) => s.language);
   const artistName = useArtistName();
@@ -117,12 +117,12 @@ export default function HomeScreen({ navigation }) {
         <ImageBackground source={featured.cover} style={styles.bannerImage} imageStyle={styles.bannerRadius}>
           <LinearGradient colors={['transparent', 'rgba(0,0,0,0.85)']} style={styles.bannerGradient}>
             <View style={styles.bannerText}>
-              <Text style={styles.featuredLabel}>{t(feast ? 'feast_hymn' : 'todays_hymn')}</Text>
+              <Text style={[styles.featuredLabel, { color: theme.highlightOnPhoto }]}>{t(feast ? 'feast_hymn' : 'todays_hymn')}</Text>
               <Text style={styles.bannerTitle} numberOfLines={2}>{featured.title}</Text>
               <Text style={styles.bannerArtist} numberOfLines={1}>{artistName(featured)}</Text>
             </View>
-            <View style={styles.bannerPlay}>
-              <Play color="#fff" fill="#fff" size={22} />
+            <View style={[styles.bannerPlay, { backgroundColor: theme.highlightOnPhoto }]}>
+              <Play color="#16130D" fill="#16130D" size={22} />
             </View>
           </LinearGradient>
         </ImageBackground>
@@ -259,8 +259,8 @@ const styles = StyleSheet.create({
   bannerRadius: { borderRadius: 15 },
   bannerGradient: { height: '70%', padding: 20, flexDirection: 'row', alignItems: 'flex-end', borderBottomLeftRadius: 15, borderBottomRightRadius: 15 },
   bannerText: { flex: 1, marginRight: 12 },
-  bannerPlay: { width: 48, height: 48, borderRadius: 24, backgroundColor: colors.play, alignItems: 'center', justifyContent: 'center', paddingLeft: 3 },
-  featuredLabel: { color: '#3ee07c', textShadowColor: '#000', textShadowRadius: 6, textShadowOffset: { width: 0, height: 1 }, fontWeight: 'bold', fontSize: 12, letterSpacing: 1 },
+  bannerPlay: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center', paddingLeft: 3 },
+  featuredLabel: { textShadowColor: '#000', textShadowRadius: 6, textShadowOffset: { width: 0, height: 1 }, fontWeight: 'bold', fontSize: 12, letterSpacing: 1 },
   bannerTitle: { color: '#fff', fontSize: 26, fontWeight: 'bold' },
   bannerArtist: { color: '#ccc', fontSize: 14 },
   feast: { flexDirection: 'row', alignItems: 'center', marginHorizontal: 20, borderWidth: 1, borderRadius: 14, paddingVertical: 12, paddingHorizontal: 16 },

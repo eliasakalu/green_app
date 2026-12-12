@@ -2,7 +2,6 @@ import { useSettingsStore } from '../store/useSettingsStore';
 
 export const colors = {
   primary: '#1d5eb9',
-  play: '#1DB954',
   danger: '#E91429',
   gold: '#C9A84C',
   brand: '#0A255C',
@@ -24,6 +23,7 @@ export const THEMES = {
       border: '#E4D9C3',
       input: '#F0E7D6',
       accent: '#8A6A1C',
+      onAccent: '#FFFFFF', // text and icons on the accent colour
       highlight: '#B8922F',
       highlightOnPhoto: '#E7C873',
       emblemOpacity: 0.09,
@@ -38,6 +38,7 @@ export const THEMES = {
       border: '#222D42',
       input: '#1B2538',
       accent: '#E0BE62',
+      onAccent: '#1A1405', // text and icons on the accent colour
       highlight: colors.gold,
       highlightOnPhoto: '#E7C873',
       emblemOpacity: 0.07,
@@ -55,6 +56,7 @@ export const THEMES = {
       border: '#D2E0F0',
       input: '#E4EDF8',
       accent: colors.primary,
+      onAccent: '#FFFFFF', // text and icons on the accent colour
       highlight: '#3D7CCB',
       highlightOnPhoto: '#9CC6FF',
       emblemOpacity: 0.07,
@@ -69,6 +71,7 @@ export const THEMES = {
       border: '#1B3046',
       input: '#152738',
       accent: '#6FA8F5',
+      onAccent: '#06182E', // text and icons on the accent colour
       highlight: '#5B9BF0',
       highlightOnPhoto: '#9CC6FF',
       emblemOpacity: 0.08,
@@ -76,8 +79,8 @@ export const THEMES = {
   },
 };
 
-export const TAB_BAR_HEIGHT = 66; // without the phone's own navigation bar
-export const MINI_PLAYER_HEIGHT = 62;
+export const TAB_BAR_HEIGHT = 58; // the tab row, without the phone's own navigation bar
+export const MINI_PLAYER_HEIGHT = 56;
 
 export const useTheme = () =>
   useSettingsStore((state) => {

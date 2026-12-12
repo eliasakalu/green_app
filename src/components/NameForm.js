@@ -33,7 +33,7 @@ export default function NameForm({ initialName = '', submitLabel, onSubmit, onCa
           onPress={submit}
           disabled={!clean}
         >
-          <Text style={[styles.buttonText, { color: '#fff' }]}>{submitLabel}</Text>
+          <Text style={[styles.buttonText, { color: theme.onAccent }]}>{submitLabel}</Text>
         </TouchableOpacity>
       </View>
     </View>

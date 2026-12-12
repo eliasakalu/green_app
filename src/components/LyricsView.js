@@ -108,7 +108,7 @@ export default function LyricsView({ song, follow = true, bottomPadding = 8 }) {
             setUserScrolling(false);
           }}
         >
-          <Text style={styles.jumpText}>↩ {t('back_to_line')}</Text>
+          <Text style={[styles.jumpText, { color: theme.onAccent }]}>↩ {t('back_to_line')}</Text>
         </TouchableOpacity>
       )}
     </View>
@@ -125,5 +125,5 @@ const styles = StyleSheet.create({
   translationText: { fontSize: 15, lineHeight: 24, fontStyle: 'italic', textAlign: 'center' },
   active: { fontWeight: '700' },
   jump: { position: 'absolute', bottom: 10, alignSelf: 'center', paddingHorizontal: 16, paddingVertical: 8, borderRadius: 20 },
-  jumpText: { color: '#fff', fontSize: 13, fontWeight: 'bold' },
+  jumpText: { fontSize: 13, fontWeight: 'bold' },
 });
