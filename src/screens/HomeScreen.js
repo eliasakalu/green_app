@@ -244,7 +244,7 @@ const photoText = { textShadowColor: 'rgba(0,0,0,0.5)', textShadowOffset: { widt
 
 const styles = StyleSheet.create({
   fill: { width: '100%', height: '100%' },
-  topHeader: { paddingHorizontal: 20, paddingBottom: 70 },
+  topHeader: { paddingHorizontal: 20, paddingBottom: 52 },
   headerRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   headerLeft: { flex: 1, marginRight: 14 },
   headerTitle: { fontSize: 26, fontWeight: 'bold', color: '#fff', ...photoText },
@@ -255,7 +255,7 @@ const styles = StyleSheet.create({
   langActive: { backgroundColor: 'rgba(255,255,255,0.18)' },
   logo: { width: 60, height: 60, borderRadius: 12, borderWidth: 1.5 },
   appNameSub: { fontSize: 12, marginTop: 10, letterSpacing: 0.3, color: '#ffffffd9', ...photoText },
-  banner: { marginHorizontal: 20, marginBottom: 12 },
+  banner: { marginHorizontal: 20, marginTop: -18, marginBottom: 12 },
   bannerImage: { width: '100%', height: 220, overflow: 'hidden', borderRadius: 15, justifyContent: 'flex-end' },
   bannerGradient: { height: '70%', padding: 20, flexDirection: 'row', alignItems: 'flex-end', borderBottomLeftRadius: 15, borderBottomRightRadius: 15 },
   bannerText: { flex: 1, marginRight: 12 },
