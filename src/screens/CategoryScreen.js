@@ -1,11 +1,12 @@
 import React from 'react';
-import { FlatList, ImageBackground, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { FlatList, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
 import EmptyState from '../components/EmptyState';
 import ScreenBackground from '../components/ScreenBackground';
 import GradientHeader from '../components/GradientHeader';
 import PressableScale from '../components/PressableScale';
+import Photo from '../components/Photo';
 import { Music } from '../components/icons';
 import { getCategory } from '../data/catalog';
 import { useBottomSpace } from '../hooks/useBottomSpace';
@@ -46,7 +47,7 @@ export default function CategoryScreen({ navigation, route }) {
             style={[styles.card, { width: cardWidth, borderColor: `${theme.highlight}66` }]}
             onPress={() => navigation.navigate('SongList', { subcategoryId: item.id })}
           >
-            <ImageBackground source={item.image} style={styles.fill} resizeMode="cover" resizeMethod="resize">
+            <Photo source={item.image} style={styles.fill}>
               <LinearGradient
                 colors={['rgba(0,0,0,0.05)', 'rgba(0,0,0,0.25)', 'rgba(10,37,92,0.92)']}
                 locations={[0, 0.45, 1]}
@@ -61,7 +62,7 @@ export default function CategoryScreen({ navigation, route }) {
                   <View style={[styles.rule, { backgroundColor: theme.highlightOnPhoto }]} />
                 </View>
               </LinearGradient>
-            </ImageBackground>
+            </Photo>
           </PressableScale>
         )}
       />

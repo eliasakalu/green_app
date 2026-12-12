@@ -1,10 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { AppState, FlatList, Image, ImageBackground, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { AppState, FlatList, Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
 import ScreenBackground from '../components/ScreenBackground';
 import ChurchHeader from '../components/ChurchHeader';
 import PressableScale from '../components/PressableScale';
+import Photo from '../components/Photo';
 import SongRow from '../components/SongRow';
 import { ChevronRight, Play } from '../components/icons';
 import { allSongs, categories, getCategory, getSongs, isPlayable } from '../data/catalog';
@@ -114,7 +115,7 @@ export default function HomeScreen({ navigation }) {
 
       {/* ── Featured banner ── */}
       <PressableScale style={styles.banner} onPress={() => play([featured, ...others.slice(0, 20)], featured)}>
-        <ImageBackground source={featured.cover} style={styles.bannerImage} imageStyle={styles.bannerRadius}>
+        <Photo source={featured.cover} style={styles.bannerImage}>
           <LinearGradient colors={['transparent', 'rgba(0,0,0,0.85)']} style={styles.bannerGradient}>
             <View style={styles.bannerText}>
               <Text style={[styles.featuredLabel, { color: theme.highlightOnPhoto }]}>{t(feast ? 'feast_hymn' : 'todays_hymn')}</Text>
@@ -125,7 +126,7 @@ export default function HomeScreen({ navigation }) {
               <Play color="#16130D" fill="#16130D" size={22} />
             </View>
           </LinearGradient>
-        </ImageBackground>
+        </Photo>
       </PressableScale>
 
       {/* ── Upcoming feast ── */}
@@ -155,12 +156,12 @@ export default function HomeScreen({ navigation }) {
         contentContainerStyle={styles.horizontalList}
         renderItem={({ item }) => (
           <PressableScale style={styles.categoryCard} onPress={() => openCategory(item)}>
-            <ImageBackground source={item.image} style={styles.fill} resizeMethod="resize">
+            <Photo source={item.image} style={styles.fill}>
               <LinearGradient colors={['transparent', 'rgba(0,0,0,0.8)']} style={styles.categoryGradient}>
                 <Text style={styles.categoryName} numberOfLines={2}>{item.name}</Text>
                 <Text style={styles.categoryCount}>{item.songCount} {t('songs')}</Text>
               </LinearGradient>
-            </ImageBackground>
+            </Photo>
           </PressableScale>
         )}
       />
@@ -256,7 +257,6 @@ const styles = StyleSheet.create({
   appNameSub: { fontSize: 12, marginTop: 10, letterSpacing: 0.3, color: '#ffffffd9', ...photoText },
   banner: { marginHorizontal: 20, marginBottom: 12 },
   bannerImage: { width: '100%', height: 220, overflow: 'hidden', borderRadius: 15, justifyContent: 'flex-end' },
-  bannerRadius: { borderRadius: 15 },
   bannerGradient: { height: '70%', padding: 20, flexDirection: 'row', alignItems: 'flex-end', borderBottomLeftRadius: 15, borderBottomRightRadius: 15 },
   bannerText: { flex: 1, marginRight: 12 },
   bannerPlay: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center', paddingLeft: 3 },

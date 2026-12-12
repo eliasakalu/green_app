@@ -1,11 +1,12 @@
 import React from 'react';
-import { ImageBackground, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { colors, useTheme } from '../theme';
 import IconButton from './IconButton';
+import Photo from './Photo';
 import { ArrowLeft } from './icons';
 
 const church = require('../../assets/church.jpg');
@@ -22,12 +23,7 @@ export default function GradientHeader({ title, subtitle, color, image = church,
   const { t } = useTranslation();
 
   return (
-    <ImageBackground
-      source={image}
-      style={[styles.header, { paddingTop: insets.top + 8 }]}
-      imageStyle={styles.image}
-      resizeMethod="resize"
-    >
+    <Photo source={image} style={[styles.header, { paddingTop: insets.top + 8 }]}>
       <LinearGradient
         colors={[`${colors.brand}B3`, `${tint}66`, `${colors.brand}D9`, theme.background]}
         locations={[0, 0.35, 0.8, 1]}
@@ -41,7 +37,7 @@ export default function GradientHeader({ title, subtitle, color, image = church,
       <Text style={styles.title} numberOfLines={2}>{title}</Text>
       <View style={[styles.rule, { backgroundColor: theme.highlightOnPhoto }]} />
       <Text style={styles.subtitle}>{subtitle}</Text>
-    </ImageBackground>
+    </Photo>
   );
 }
 
@@ -49,7 +45,6 @@ const shadow = { textShadowColor: 'rgba(0,0,0,0.6)', textShadowOffset: { width: 
 
 const styles = StyleSheet.create({
   header: { width: '100%', overflow: 'hidden', paddingHorizontal: 12, paddingBottom: 44, minHeight: 250, justifyContent: 'flex-end' },
-  image: { resizeMode: 'cover' },
   bar: { position: 'absolute', left: 12, right: 12, flexDirection: 'row', justifyContent: 'space-between' },
   actions: { flexDirection: 'row' },
   title: { fontSize: 30, fontWeight: 'bold', color: '#fff', textAlign: 'center', paddingHorizontal: 20, ...shadow },
