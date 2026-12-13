@@ -2,7 +2,7 @@
 
 ## Before the first upload
 
-- [ ] **Package name.** It is `com.fenoteselam.hymnapp` and can never change after publishing.
+- [ ] **Package name.** It is `com.elias.musicapp` and can never change after publishing.
       If the app is not published yet, consider something like `com.zefinoteselam.mezmur`
       (in `app.json`).
 - [ ] **Permission.** Written permission from the Sunday School for the recordings and lyrics,
