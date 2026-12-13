@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text, TextInput } from './AppText';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../theme';
 
@@ -46,5 +47,5 @@ const styles = StyleSheet.create({
   buttons: { flexDirection: 'row', gap: 10 },
   button: { flex: 1, padding: 12, borderRadius: 8, alignItems: 'center' },
   cancel: { borderWidth: 1 },
-  buttonText: { fontSize: 16, fontWeight: '600' },
+  buttonText: { fontSize: 16, fontWeight: '700' },
 });

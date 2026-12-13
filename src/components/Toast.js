@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
-import { Animated, StyleSheet, Text } from 'react-native';
+import { Animated, StyleSheet } from 'react-native';
+import { Text } from './AppText';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useUiStore } from '../store/useUiStore';
 
@@ -33,5 +34,5 @@ export default function Toast() {
 
 const styles = StyleSheet.create({
   toast: { position: 'absolute', alignSelf: 'center', maxWidth: '85%', backgroundColor: 'rgba(30,30,30,0.95)', borderRadius: 22, paddingHorizontal: 18, paddingVertical: 11, elevation: 12 },
-  text: { color: '#fff', fontSize: 14, fontWeight: '600', textAlign: 'center' },
+  text: { color: '#fff', fontSize: 14, fontWeight: '700', textAlign: 'center' },
 });

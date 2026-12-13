@@ -1,5 +1,6 @@
 import React from 'react';
-import { Alert, FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, FlatList, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from '../components/AppText';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import EmptyState from '../components/EmptyState';
@@ -88,7 +89,7 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 8 },
   headerTitle: { flex: 1, fontSize: 20, fontWeight: 'bold', textAlign: 'center' },
   side: { width: 72, alignItems: 'flex-start' },
-  clear: { fontSize: 14, fontWeight: '600', color: colors.danger, alignSelf: 'flex-end' },
+  clear: { fontSize: 14, fontWeight: '700', color: colors.danger, alignSelf: 'flex-end' },
   label: { fontSize: 12, fontWeight: '700', letterSpacing: 0.6, marginTop: 16, marginBottom: 4 },
   played: { opacity: 0.5 },
   remove: { marginRight: -12 },

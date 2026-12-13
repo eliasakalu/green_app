@@ -1,9 +1,10 @@
 import React from 'react';
-import { Image, Linking, ScrollView, StyleSheet, Switch, Text, TouchableOpacity, View } from 'react-native';
+import { Image, Linking, ScrollView, StyleSheet, Switch, TouchableOpacity, View } from 'react-native';
+import { Text } from '../components/AppText';
 import { useTranslation } from 'react-i18next';
 import ScreenBackground from '../components/ScreenBackground';
 import ChurchHeader from '../components/ChurchHeader';
-import { Folder, Heart, Languages, Moon, Music, Palette, Sun } from '../components/icons';
+import { Folder, Heart, Languages, Moon, Music, Palette, Sun, Tag } from '../components/icons';
 import { allSongs, categories } from '../data/catalog';
 import { useBottomSpace } from '../hooks/useBottomSpace';
 import { useSettingsStore } from '../store/useSettingsStore';
@@ -22,6 +23,7 @@ export default function ProfileScreen() {
   const { toggleTheme, setLanguage, setLightStyle } = useSettingsStore.getState();
   const lightStyle = useSettingsStore((s) => s.lightStyle);
   const language = useSettingsStore((s) => s.language);
+  const isAmharic = language === 'am';
 
   const credits = [
     { label: t('application'), value: t('app_name') },
@@ -96,13 +98,13 @@ export default function ProfileScreen() {
                       <TouchableOpacity
                         key={name}
                         onPress={() => setLightStyle(name)}
-                        style={[styles.swatchButton, selected && { borderColor: theme.accent }]}
+                        style={[styles.swatchButton, { borderColor: selected ? theme.accent : theme.border, backgroundColor: selected ? `${theme.accent}1A` : 'transparent' }]}
                         accessibilityRole="button"
                         accessibilityLabel={t(`style_${name}`)}
                         accessibilityState={{ selected }}
                       >
                         <LinearGradient colors={look.swatch} style={styles.swatch} />
-                        <Text style={[styles.swatchText, { color: selected ? theme.accent : theme.subText }]}>
+                        <Text style={[styles.swatchText, isAmharic && styles.amharicText, { color: selected ? theme.accent : theme.text }]}>
                           {t(`style_${name}`)}
                         </Text>
                       </TouchableOpacity>
@@ -126,7 +128,7 @@ export default function ProfileScreen() {
                   accessibilityRole="button"
                   accessibilityState={{ selected: language === code }}
                 >
-                  <Text style={[styles.activePillText, { color: language === code ? theme.accent : theme.subText }]}>{label}</Text>
+                  <Text style={[styles.activePillText, code === 'am' && styles.amharicText, { color: language === code ? theme.accent : theme.text }]}>{label}</Text>
                 </TouchableOpacity>
               ))}
             </View>
@@ -134,11 +136,11 @@ export default function ProfileScreen() {
           <View style={[styles.separator, { backgroundColor: theme.border }]} />
           <View style={styles.row}>
             <View style={styles.rowLeft}>
-              <Music color={theme.text} size={20} />
-              <Text style={[styles.rowText, { color: theme.text }]}>{t('offline_app')}</Text>
+              <Tag color={theme.text} size={20} />
+              <Text style={[styles.rowText, { color: theme.text }]}>{t('app_type')}</Text>
             </View>
             <View style={[styles.activePill, { backgroundColor: `${theme.accent}22` }]}>
-              <Text style={[styles.activePillText, { color: theme.accent }]}>{t('status_active')}</Text>
+              <Text style={[styles.activePillText, isAmharic && styles.amharicText, { color: theme.accent }]}>{t('app_free')}</Text>
             </View>
           </View>
           <View style={[styles.separator, { backgroundColor: theme.border }]} />
@@ -262,12 +264,14 @@ const styles = StyleSheet.create({
   languages:      { flexDirection: 'row', gap: 4 },
   swatchButton:   { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 8, paddingVertical: 5, borderRadius: 20, borderWidth: 1.5, borderColor: 'transparent' },
   swatch:         { width: 18, height: 18, borderRadius: 9, borderWidth: StyleSheet.hairlineWidth, borderColor: '#0003' },
-  swatchText:     { fontSize: 12, fontWeight: '600' },
-  activePillText: { fontSize: 12, fontWeight: '600' },
+  swatchText:     { fontSize: 12.5, fontWeight: '700' },
+  // Ethiopic letters need a little more size to stay sharp in small pills.
+  amharicText:    { fontSize: 14, fontWeight: '700' },
+  activePillText: { fontSize: 12, fontWeight: '700' },
 
   creditRow:   { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', paddingVertical: 14, gap: 12 },
   creditLabel: { fontSize: 13, flex: 1 },
-  creditValue: { fontSize: 13, fontWeight: '600', textAlign: 'right', flex: 2 },
+  creditValue: { fontSize: 13, fontWeight: '700', textAlign: 'right', flex: 2 },
   emailText:   { fontSize: 12, fontWeight: '500', textAlign: 'right', flex: 2 },
   copyright:   { fontSize: 11, textAlign: 'center', marginTop: 14, lineHeight: 18, opacity: 0.6 },
 });

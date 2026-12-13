@@ -137,7 +137,7 @@ describe('sleep timer', () => {
 });
 
 describe('library', () => {
-  it('keeps favourites and playlists saved by version 1.0', async () => {
+  it('keeps favourites and playlists saved by the old test builds', async () => {
     await AsyncStorage.setItem('likedSongs', JSON.stringify([{ id: 5, audio_url: 123 }, { id: 'featured_silase' }, { id: 99999 }]));
     await AsyncStorage.setItem('playlists', JSON.stringify([{ id: '7', name: 'Mine', songs: [{ id: 1 }], song_count: 1 }]));
     await useLibraryStore.getState().importLegacyData();

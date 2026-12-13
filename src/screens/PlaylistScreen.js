@@ -1,6 +1,7 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { Alert, FlatList, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import AddHymnsSheet from '../components/AddHymnsSheet';
 import EmptyState from '../components/EmptyState';
 import ScreenBackground from '../components/ScreenBackground';
 import GradientHeader from '../components/GradientHeader';
@@ -9,7 +10,7 @@ import NameForm from '../components/NameForm';
 import PlayButtons from '../components/PlayButtons';
 import Sheet from '../components/Sheet';
 import SongRow from '../components/SongRow';
-import { ListMusic, Pencil, Trash2 } from '../components/icons';
+import { ListMusic, Pencil, Plus, Trash2 } from '../components/icons';
 import { getSongs } from '../data/catalog';
 import { useBottomSpace } from '../hooks/useBottomSpace';
 import { useHymnPlayer } from '../hooks/useHymnPlayer';
@@ -26,6 +27,7 @@ export default function PlaylistScreen({ navigation, route }) {
   const songs = useMemo(() => getSongs(playlist?.songIds ?? []), [playlist]);
   const playSong = useCallback((song) => play(songs, song), [play, songs]);
   const [renaming, setRenaming] = useState(false);
+  const [adding, setAdding] = useState(false);
   const { renamePlaylist, deletePlaylist } = useLibraryStore.getState();
 
   if (!playlist) return <View style={[styles.screen, { backgroundColor: theme.background }]} />;
@@ -62,6 +64,7 @@ export default function PlaylistScreen({ navigation, route }) {
               subtitle={`${songs.length} ${t('songs')}`}
               actions={
                 <>
+                  <IconButton icon={Plus} size={22} color="#fff" label={t('add_hymns')} onPress={() => setAdding(true)} />
                   <IconButton icon={Pencil} size={20} color="#fff" label={t('rename_playlist')} onPress={() => setRenaming(true)} />
                   <IconButton icon={Trash2} size={20} color="#fff" label={t('delete_playlist')} onPress={confirmDelete} />
                 </>
@@ -74,6 +77,7 @@ export default function PlaylistScreen({ navigation, route }) {
         }
         ListEmptyComponent={<EmptyState icon={ListMusic} title={t('playlist_empty')} text={t('playlist_empty_hint')} />}
       />
+      <AddHymnsSheet playlistId={playlistId} visible={adding} onClose={() => setAdding(false)} />
       <Sheet visible={renaming} title={t('rename_playlist')} onClose={() => setRenaming(false)}>
         <NameForm
           initialName={playlist.name}

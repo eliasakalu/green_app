@@ -1,10 +1,12 @@
 import React, { useCallback, useDeferredValue, useMemo, useState } from 'react';
-import { FlatList, Keyboard, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { FlatList, Keyboard, ScrollView, StyleSheet, View } from 'react-native';
+import { Text, TextInput } from '../components/AppText';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import EmptyState from '../components/EmptyState';
 import IconButton from '../components/IconButton';
 import PressableScale from '../components/PressableScale';
+import PageTitle from '../components/PageTitle';
 import ScreenBackground from '../components/ScreenBackground';
 import SongRow from '../components/SongRow';
 import { Search, X } from '../components/icons';
@@ -44,7 +46,7 @@ export default function SearchScreen() {
   return (
     <View style={[styles.screen, { backgroundColor: theme.background, paddingTop: insets.top + 16 }]}>
       <ScreenBackground />
-      <Text style={[styles.title, { color: theme.text }]}>{t('search')}</Text>
+      <PageTitle title={t('search')} icon={Search} style={styles.title} />
 
       <View style={[styles.searchBox, { backgroundColor: theme.input }]}>
         <Search color={theme.subText} size={20} />
@@ -95,7 +97,10 @@ export default function SearchScreen() {
                 style={[styles.genreCard, { backgroundColor: `${theme.highlight}24`, borderColor: `${theme.highlight}55`, borderWidth: 1 }]}
                 onPress={() => setGenre(name)}
               >
-                <Text style={[styles.genreText, { color: theme.text }]}>{name}</Text>
+                <Text style={[styles.genreText, { color: theme.text }]} textBreakStrategy="simple">
+                  {/* No-break spaces keep "ግእዝ 1" on one line; Samsung phones hid the wrapped part. */}
+                  {name.replace(/ /g, '\u00A0')}
+                </Text>
                 <Text style={[styles.genreCount, { color: theme.subText }]}>
                   {getSongsByGenre(name).length} {t('songs')}
                 </Text>
@@ -113,7 +118,7 @@ export default function SearchScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, paddingHorizontal: 20 },
-  title: { fontSize: 32, fontWeight: 'bold', marginBottom: 16 },
+  title: { marginBottom: 16 },
   searchBox: { flexDirection: 'row', paddingHorizontal: 14, height: 50, borderRadius: 12, alignItems: 'center', marginBottom: 14 },
   input: { flex: 1, marginLeft: 10, fontWeight: '500', fontSize: 16, height: '100%' },
   clear: { marginRight: -10 },
@@ -121,7 +126,8 @@ const styles = StyleSheet.create({
   sectionTitle: { fontSize: 18, fontWeight: 'bold', marginTop: 10, marginBottom: 15 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
   genreCard: { width: '48%', paddingVertical: 20, paddingHorizontal: 10, borderRadius: 12, marginBottom: 12, alignItems: 'center' },
-  genreText: { fontSize: 16, fontWeight: '600', textAlign: 'center' },
+  // 'bold', not '600': Android measures Amharic in semi-bold too narrow and hides the end of the name.
+  genreText: { fontSize: 16, fontWeight: 'bold', textAlign: 'center', lineHeight: 24, alignSelf: 'stretch' },
   genreCount: { fontSize: 11, marginTop: 4 },
   total: { fontSize: 14, marginTop: 14, textAlign: 'center' },
 });

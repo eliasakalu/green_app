@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { AppState, FlatList, Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { AppState, FlatList, Image, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from '../components/AppText';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
 import ScreenBackground from '../components/ScreenBackground';
@@ -248,7 +249,7 @@ const styles = StyleSheet.create({
   headerRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   headerLeft: { flex: 1, marginRight: 14 },
   headerTitle: { fontSize: 26, fontWeight: 'bold', color: '#fff', ...photoText },
-  date: { fontSize: 14, marginTop: 2, fontWeight: '600', ...photoText },
+  date: { fontSize: 14, marginTop: 2, fontWeight: '700', ...photoText },
   langRow: { flexDirection: 'row', marginTop: 8, gap: 8 },
   langBtn: { paddingHorizontal: 12, paddingVertical: 4, borderRadius: 8 },
   langText: { fontSize: 13, fontWeight: 'bold' },

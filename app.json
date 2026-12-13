@@ -2,7 +2,7 @@
   "expo": {
     "name": "Zefinote Selam Mezmur",
     "slug": "eliasapp",
-    "version": "1.1.0",
+    "version": "1.0.0",
     "icon": "./assets/icon.png",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
@@ -25,7 +25,10 @@
         "android.permission.WRITE_EXTERNAL_STORAGE"
       ]
     },
-    "web": { "bundler": "metro", "output": "single" },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
     "plugins": [
       "expo-asset",
       "expo-system-ui",
@@ -54,10 +57,38 @@
             "enableShrinkResourcesInReleaseBuilds": false
           }
         }
+      ],
+      [
+        "expo-font",
+        {
+          "android": {
+            "fonts": [
+              {
+                "fontFamily": "Figtree",
+                "fontDefinitions": [
+                  { "path": "./assets/fonts/Figtree-Regular.ttf", "weight": 400 },
+                  { "path": "./assets/fonts/Figtree-Medium.ttf", "weight": 500 },
+                  { "path": "./assets/fonts/Figtree-Bold.ttf", "weight": 700 },
+                  { "path": "./assets/fonts/Figtree-ExtraBold.ttf", "weight": 800 }
+                ]
+              }
+            ]
+          },
+          "ios": {
+            "fonts": [
+            "./assets/fonts/Figtree-Regular.ttf",
+            "./assets/fonts/Figtree-Medium.ttf",
+            "./assets/fonts/Figtree-Bold.ttf",
+            "./assets/fonts/Figtree-ExtraBold.ttf"
+            ]
+          }
+        }
       ]
     ],
     "extra": {
-      "eas": { "projectId": "2003c2c5-1955-4662-89bb-c49a9b3a5b28" }
+      "eas": {
+        "projectId": "2003c2c5-1955-4662-89bb-c49a9b3a5b28"
+      }
     },
     "owner": "eliasz21"
   }

@@ -1,5 +1,6 @@
 import React, { memo } from 'react';
-import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Image, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from './AppText';
 import { useTranslation } from 'react-i18next';
 import { isPlayable } from '../data/catalog';
 import { usePlayerStore } from '../store/usePlayerStore';

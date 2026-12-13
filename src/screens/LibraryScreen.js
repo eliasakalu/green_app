@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
-import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Image, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from '../components/AppText';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import PageTitle from '../components/PageTitle';
 import ScreenBackground from '../components/ScreenBackground';
 import IconButton from '../components/IconButton';
 import NameForm from '../components/NameForm';
 import Sheet from '../components/Sheet';
-import { ChevronRight, Heart, ListMusic, Play, PlusCircle } from '../components/icons';
+import { ChevronRight, Heart, Library, ListMusic, Play, PlusCircle } from '../components/icons';
 import { categories, getSongs } from '../data/catalog';
 import { useBottomSpace } from '../hooks/useBottomSpace';
 import { useHymnPlayer } from '../hooks/useHymnPlayer';
@@ -37,7 +39,7 @@ export default function LibraryScreen({ navigation }) {
         contentContainerStyle={{ paddingTop: insets.top + 16, paddingBottom: bottomSpace, paddingHorizontal: 20 }}
         showsVerticalScrollIndicator={false}
       >
-        <Text style={[styles.headerTitle, { color: theme.text }]}>{t('your_library')}</Text>
+        <PageTitle title={t('your_library')} icon={Library} style={styles.headerTitle} />
 
         <Card style={styles.liked} onPress={() => navigation.navigate('LikedSongs')}>
           <View style={[styles.likedIcon, { backgroundColor: colors.primary }]}>
@@ -127,7 +129,7 @@ function CardText({ title, detail, large = false }) {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  headerTitle: { fontSize: 28, fontWeight: 'bold', marginBottom: 20 },
+  headerTitle: { marginBottom: 20 },
   card: { flexDirection: 'row', alignItems: 'center', padding: 14, borderRadius: 12, marginBottom: 12 },
   cardIcon: { width: 50, height: 50, borderRadius: 12, justifyContent: 'center', alignItems: 'center', marginRight: 15 },
   cardText: { flex: 1, minWidth: 0 },

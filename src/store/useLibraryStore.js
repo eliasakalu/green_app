@@ -61,7 +61,7 @@ export const useLibraryStore = create(
           ),
         })),
 
-      // Version 1.0 saved whole song objects. Keep people's favourites and playlists.
+      // Test builds made before the rebuild saved whole song objects. Keep people's favourites and playlists.
       importLegacyData: async () => {
         if (get().legacyImported) return;
         const toIds = (songs) =>

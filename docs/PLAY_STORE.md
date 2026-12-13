@@ -34,5 +34,5 @@
 - [ ] Pause and play from the lock screen; a phone call pauses the music
 - [ ] Unplug headphones while playing
 - [ ] Close and reopen the app: the last hymn is there, favourites are kept
-- [ ] Update over version 1.0: old favourites and playlists are kept
+- [ ] Install over an old test build: favourites and playlists are kept
 - [ ] Back button closes menus; dark mode and Amharic on every screen

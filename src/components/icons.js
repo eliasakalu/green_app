@@ -31,6 +31,7 @@ export { default as Shuffle } from 'lucide-react-native/icons/shuffle';
 export { default as SkipBack } from 'lucide-react-native/icons/skip-back';
 export { default as SkipForward } from 'lucide-react-native/icons/skip-forward';
 export { default as Sun } from 'lucide-react-native/icons/sun';
+export { default as Tag } from 'lucide-react-native/icons/tag';
 export { default as Timer } from 'lucide-react-native/icons/timer';
 export { default as Trash2 } from 'lucide-react-native/icons/trash-2';
 export { default as User } from 'lucide-react-native/icons/user';
