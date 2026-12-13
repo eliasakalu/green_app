@@ -39,3 +39,8 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# not needed to build the app (EAS reads this file instead of .gitignore)
+.git/
+/tools/lyric-sync/
+/assets/2.jpg

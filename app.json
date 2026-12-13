@@ -9,10 +9,10 @@
     "backgroundColor": "#0A255C",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.elias.musicapp"
+      "bundleIdentifier": "com.fenoteselam.hymnapp"
     },
     "android": {
-      "package": "com.elias.musicapp",
+      "package": "com.fenoteselam.hymnapp",
       "allowBackup": true,
       "adaptiveIcon": {
         "foregroundImage": "./assets/icon.png",
